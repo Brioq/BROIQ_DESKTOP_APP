@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Focus Fuel</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    .loader-wrapper {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        z-index: 9999;
+    }
+
+    .loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #ddd;
+        border-top-color: #000546;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .memory-game {
+        display: none;
+    }
+</style>
+
+<body data-offline-allowed>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-12 col-md-3 col-lg-2 sidebar text-white px-4 py-3  min-vh-100">
+                <a href="index.html" class="mb-3 d-block" data-offline-allowed>
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item ">
+                        <a class="nav-link text-white" href="countX.html" data-offline-allowed>
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html" data-offline-allowed>
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="mindRush.html" data-offline-allowed>
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html" data-offline-allowed>
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html" data-offline-allowed>
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink" data-offline-allowed>
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="result.html" data-offline-allowed>
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="profile.html" data-offline-allowed>
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="col px-3 py-3 position-relative">
+                <div id="loader" class="loader-wrapper">
+                    <div class="loader"></div>
+                </div>
+                <div class="container">
+                    <div class="profileBar d-flex align-items-center justify-content-between mb-3 position-relative">
+                        <div class="">
+                            <span class="d-inline-flex justify-content-center align-items-center gap-3 timerFocusFuel">
+                                <img src="images/alarm.png" alt="alarm" class="img-fluid" style="width: 25px;" />
+                                <span class="timerOn" id="timerOn"></span>
+                            </span>
+                        </div>
+                        <h3 class="m-0 flex-grow-1 text-center headingText">Focus Fuel</h3>
+                        <span class="volume">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="memory-game">
+                    <div class="memory-card" data-offline-allowed data-framework="Card1">
+                        <img class="front-face" src="images/Playing_Card_1.png" alt="Aurelia" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card1">
+                        <img class="front-face" src="images/Playing_Card_1.png" alt="Aurelia" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card2">
+                        <img class="front-face" src="images/Playing_Card_2.png" alt="Vue" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card2">
+                        <img class="front-face" src="images/Playing_Card_2.png" alt="Vue" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card3">
+                        <img class="front-face" src="images/Playing_Card_3.png" alt="Angular" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card3">
+                        <img class="front-face" src="images/Playing_Card_3.png" alt="Angular" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card4">
+                        <img class="front-face" src="images/Playing_Card_4.png" alt="Ember" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card4">
+                        <img class="front-face" src="images/Playing_Card_4.png" alt="Ember" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card5">
+                        <img class="front-face" src="images/Playing_Card_5.png" alt="Backbone" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card5">
+                        <img class="front-face" src="images/Playing_Card_5.png" alt="Backbone" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card6">
+                        <img class="front-face" src="images/Playing_Card_6.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card6">
+                        <img class="front-face" src="images/Playing_Card_6.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card7">
+                        <img class="front-face" src="images/Playing_Card_7.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card7">
+                        <img class="front-face" src="images/Playing_Card_7.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card8">
+                        <img class="front-face" src="images/Playing_Card_8.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card8">
+                        <img class="front-face" src="images/Playing_Card_8.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card9">
+                        <img class="front-face" src="images/Playing_Card_9.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card9">
+                        <img class="front-face" src="images/Playing_Card_9.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card10">
+                        <img class="front-face" src="images/Playing_Card_10.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card10">
+                        <img class="front-face" src="images/Playing_Card_10.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card11">
+                        <img class="front-face" src="images/Playing_Card_11.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card11">
+                        <img class="front-face" src="images/Playing_Card_11.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card12">
+                        <img class="front-face" src="images/Playing_Card_12.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card12">
+                        <img class="front-face" src="images/Playing_Card_12.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card13">
+                        <img class="front-face" src="images/Playing_Card_13.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card13">
+                        <img class="front-face" src="images/Playing_Card_13.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card14">
+                        <img class="front-face" src="images/Playing_Card_14.jpg" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card14">
+                        <img class="front-face" src="images/Playing_Card_14.jpg" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card15">
+                        <img class="front-face" src="images/Playing_Card_15.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card15">
+                        <img class="front-face" src="images/Playing_Card_15.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card16">
+                        <img class="front-face" src="images/Playing_Card_16.jpg" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card16">
+                        <img class="front-face" src="images/Playing_Card_16.jpg" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card17">
+                        <img class="front-face" src="images/Playing_Card_17.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card17">
+                        <img class="front-face" src="images/Playing_Card_17.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card18">
+                        <img class="front-face" src="images/Playing_Card_18.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card18">
+                        <img class="front-face" src="images/Playing_Card_18.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card19">
+                        <img class="front-face" src="images/Playing_Card_19.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card19">
+                        <img class="front-face" src="images/Playing_Card_19.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card20">
+                        <img class="front-face" src="images/Playing_Card_20.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card20">
+                        <img class="front-face" src="images/Playing_Card_20.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card21">
+                        <img class="front-face" src="images/Playing_Card_21.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card21">
+                        <img class="front-face" src="images/Playing_Card_21.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card22">
+                        <img class="front-face" src="images/Playing_Card_22.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card22">
+                        <img class="front-face" src="images/Playing_Card_22.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card23">
+                        <img class="front-face" src="images/Playing_Card_23.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card23">
+                        <img class="front-face" src="images/Playing_Card_23.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card24">
+                        <img class="front-face" src="images/Playing_Card_24.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card24">
+                        <img class="front-face" src="images/Playing_Card_24.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card25">
+                        <img class="front-face" src="images/Playing_Card_25.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card25">
+                        <img class="front-face" src="images/Playing_Card_25.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card26">
+                        <img class="front-face" src="images/Playing_Card_26.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                    <div class="memory-card" data-offline-allowed data-framework="Card26">
+                        <img class="front-face" src="images/Playing_Card_26.png" alt="React" />
+                        <img class="back-face" src="images/Playing_Card_Hidden.png" alt="JS Badge" />
+                    </div>
+                </div>
+                <div class="text-center" id="reStartGame">
+                    <p class="terColor fw-bold">🎉 Congratulations 🎉</p>
+                    <button class="btn" type="button" id="reStartGamebtn">Restart Game</button>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // STEP 1: Show Ready Modal first
+            const readyModal = new bootstrap.Modal(document.getElementById('readyModal'));
+            const difficultyModal = new bootstrap.Modal(document.getElementById('difficultyModal'));
+
+            document.getElementById("loader").style.display = "none";
+            readyModal.show();
+
+            // NO → redirect home
+            document.getElementById("readyNo").addEventListener("click", () => {
+                localStorage.removeItem("focusFuelTime");
+                window.location.href = "index.html";
+            });
+
+            // YES → open difficulty modal
+            document.getElementById("readyYes").addEventListener("click", () => {
+                readyModal.hide();
+                difficultyModal.show();
+            });
+
+            // STEP 2: Select difficulty
+            document.querySelectorAll(".difficultyBtn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const time = btn.getAttribute("data-time");
+
+                    // Store time in localStorage
+                    localStorage.setItem("focusFuelTime", time);
+
+                    // STEP 3: Show loader
+                    document.getElementById("loader").style.display = "flex";
+                    difficultyModal.hide();
+                    // Wait 1.5s then start game
+                    setTimeout(() => {
+                        initializeMemoryGame();
+                    }, 1500);
+                });
+            });
+
+        });
+
+        // STEP 4: Memory Game Setup
+        function initializeMemoryGame() {
+            document.querySelector(".memory-game").style.display = "flex";
+            document.getElementById("loader").style.display = "none";
+
+            // let selectedTime = localStorage.getItem("focusFuelTime");
+            startMemoryGameLogic();
+        }
+
+
+        // memory logic placeholder
+        function startMemoryGameLogic() {
+            // place your existing flip + match + shuffle logic here
+            const script = document.createElement("script");
+            script.src = "js/memoryGameScript.js";
+            document.body.appendChild(script);
+        }
+    </script>
+
+    <!-- Ready Modal -->
+    <div class="modal" id="readyModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+        data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content p-3">
+                <h4 class="text-center">Are you ready?</h4>
+                <div class="d-flex justify-content-around mt-4">
+                    <button id="readyNo" class="btn btn-secondary w-25">No</button>
+                    <button id="readyYes" class="btn btn-primary w-25">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Difficulty Modal -->
+    <div class="modal fade" id="difficultyModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+        data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content p-3">
+                <h4 class="text-center">Select Time Slot</h4>
+                <div class="d-flex justify-content-around mt-4">
+                    <button class="btn btn-primary difficultyBtn" data-time="300">5 Min Easy</button>
+                    <button class="btn btn-primary difficultyBtn" data-time="180">3 Min Expert</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,1311 @@
+[
+  {
+    "id": 1,
+    "type": "IQ",
+    "text": "Which number comes next in the pattern: 2, 4, 6, 8, ___?",
+    "options": ["9", "10", "11", "12", "14", "16"],
+    "correctIndex": 1
+  },
+  {
+    "id": 2,
+    "type": "IQ",
+    "text": "Which shape is different from the others?",
+    "options": [
+      "Square",
+      "Triangle",
+      "Circle",
+      "Rectangle",
+      "Cube",
+      "Pentagon"
+    ],
+    "correctIndex": 4
+  },
+  {
+    "id": 3,
+    "type": "IQ",
+    "text": "If MONDAY is the 1st day, what is the 3rd day after MONDAY?",
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Sunday"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": 4,
+    "type": "IQ",
+    "text": "A clock shows 3:00. The minute hand is on 12. Where is the hour hand?",
+    "options": ["On 1", "On 2", "On 3", "On 4", "On 6", "On 9"],
+    "correctIndex": 2
+  },
+  {
+    "id": 5,
+    "type": "IQ",
+    "text": "Which pair of words is most similar to HOT : COLD?",
+    "options": [
+      "Up : Down",
+      "Big : Large",
+      "Cat : Dog",
+      "Chair : Table",
+      "Run : Walk",
+      "Long : Tall"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": 6,
+    "type": "IQ",
+    "text": "If 5 + 5 = 10 and 6 + 4 = 10, then 7 + 3 = ?",
+    "options": ["9", "10", "11", "12", "14", "15"],
+    "correctIndex": 1
+  },
+  {
+    "id": 7,
+    "type": "IQ",
+    "text": "Which fraction is the largest?",
+    "options": ["1/2", "1/3", "1/4", "2/3", "3/4", "2/5"],
+    "correctIndex": 4
+  },
+  {
+    "id": 8,
+    "type": "IQ",
+    "text": "Which of these is NOT a mammal?",
+    "options": ["Dog", "Cat", "Whale", "Eagle", "Human", "Dolphin"],
+    "correctIndex": 3
+  },
+  {
+    "id": 9,
+    "type": "IQ",
+    "text": "If all roses are flowers and some flowers are red, which is true?",
+    "options": [
+      "All roses are red",
+      "No roses are red",
+      "Some roses may be red",
+      "No flowers are roses",
+      "All flowers are red",
+      "Red is not a colour"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 10,
+    "type": "IQ",
+    "text": "Which of these numbers is a prime number?",
+    "options": ["9", "15", "17", "21", "25", "27"],
+    "correctIndex": 2
+  },
+  {
+    "id": 11,
+    "type": "IQ",
+    "text": "If a rectangle has length 8 cm and width 4 cm, what is its area?",
+    "options": ["8 cm²", "12 cm²", "16 cm²", "24 cm²", "28 cm²", "32 cm²"],
+    "correctIndex": 5
+  },
+  {
+    "id": 12,
+    "type": "IQ",
+    "text": "What is 15% of 200?",
+    "options": ["10", "15", "20", "25", "30", "35"],
+    "correctIndex": 4
+  },
+  {
+    "id": 13,
+    "type": "IQ",
+    "text": "Which pattern completes the series: AB, BC, CD, DE, __ ?",
+    "options": ["EF", "DF", "FG", "GH", "AC", "CE"],
+    "correctIndex": 0
+  },
+  {
+    "id": 14,
+    "type": "IQ",
+    "text": "If 3x = 21, what is x?",
+    "options": ["5", "6", "7", "8", "9", "10"],
+    "correctIndex": 2
+  },
+  {
+    "id": 15,
+    "type": "IQ",
+    "text": "Which net can form a cube?",
+    "options": [
+      "A row of 6 squares",
+      "A T-shape of 5 squares",
+      "A cross of 6 squares",
+      "Any 6 squares",
+      "One big square",
+      "A triangle of 6 squares"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 16,
+    "type": "IQ",
+    "text": "In a sequence, each number is double the previous: 1, 2, 4, 8, 16, __ ?",
+    "options": ["20", "24", "28", "30", "32", "36"],
+    "correctIndex": 4
+  },
+  {
+    "id": 17,
+    "type": "IQ",
+    "text": "A book costs 120. You get a 25% discount. How much do you pay?",
+    "options": ["80", "85", "90", "95", "100", "110"],
+    "correctIndex": 2
+  },
+  {
+    "id": 18,
+    "type": "IQ",
+    "text": "Which of these is both a square number and an even number?",
+    "options": ["9", "12", "16", "21", "25", "27"],
+    "correctIndex": 2
+  },
+  {
+    "id": 19,
+    "type": "IQ",
+    "text": "If today is Wednesday, what day will it be after 10 days?",
+    "options": [
+      "Friday",
+      "Saturday",
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Thursday"
+    ],
+    "correctIndex": 4
+  },
+  {
+    "id": 20,
+    "type": "IQ",
+    "text": "Which statement is always true about a triangle?",
+    "options": [
+      "All sides are equal",
+      "All angles are right angles",
+      "It has 3 sides",
+      "It has 4 sides",
+      "It is a closed figure with 2 sides",
+      "It is always large"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 21,
+    "type": "EQ",
+    "text": "Riya’s friend looks sad and is sitting alone. What is the BEST thing Riya can do?",
+    "options": [
+      "Ignore her",
+      "Laugh with other friends",
+      "Ask her kindly what happened",
+      "Tell her to stop being sad",
+      "Take her things",
+      "Tell the whole class she is crying"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 22,
+    "type": "EQ",
+    "text": "When you feel very angry, what should you do FIRST?",
+    "options": [
+      "Shout at others",
+      "Hit something",
+      "Take a deep breath and pause",
+      "Throw things",
+      "Run away",
+      "Blame someone"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 23,
+    "type": "EQ",
+    "text": "Your younger sibling broke your toy by mistake. What is the MOST emotionally intelligent response?",
+    "options": [
+      "Scream and call them stupid",
+      "Never talk to them again",
+      "Explain calmly you feel sad",
+      "Break their toy",
+      "Tell everyone about it",
+      "Push them"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 24,
+    "type": "EQ",
+    "text": "Which of these is a sign of empathy?",
+    "options": [
+      "Only thinking about yourself",
+      "Understanding how others feel",
+      "Laughing at others’ mistakes",
+      "Ignoring people",
+      "Showing off",
+      "Talking all the time"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 25,
+    "type": "EQ",
+    "text": "If you accidentally hurt someone’s feelings, what should you do?",
+    "options": [
+      "Pretend nothing happened",
+      "Blame them",
+      "Say sorry and mean it",
+      "Tell them to grow up",
+      "Make fun of them more",
+      "Leave the place silently"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 26,
+    "type": "EQ",
+    "text": "You feel nervous before an exam. What is a healthy way to manage this emotion?",
+    "options": [
+      "Don’t study at all",
+      "Talk to a parent/teacher and revise",
+      "Keep worrying and not sleep",
+      "Compare marks with others",
+      "Eat junk all night",
+      "Play games all night"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 27,
+    "type": "EQ",
+    "text": "Which behaviour shows good emotional control?",
+    "options": [
+      "Throwing things when upset",
+      "Listening calmly in an argument",
+      "Shouting louder to win",
+      "Walking away from everyone always",
+      "Keeping all feelings inside forever",
+      "Posting angry messages online"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 28,
+    "type": "EQ",
+    "text": "A classmate gets the prize you also wanted. What is a mature response?",
+    "options": [
+      "Feel jealous and insult them",
+      "Trip them on stage",
+      "Congratulate them and try harder next time",
+      "Say the teacher is unfair",
+      "Stop participating forever",
+      "Tear your test paper"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 29,
+    "type": "EQ",
+    "text": "Which sentence BEST shows self-awareness?",
+    "options": [
+      "“I never make mistakes.”",
+      "“I don’t care how I feel.”",
+      "“I get angry when people interrupt me.”",
+      "“Everyone must listen to me.”",
+      "“I am always right.”",
+      "“Feelings are useless.”"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 30,
+    "type": "EQ",
+    "text": "Your friend doesn’t want to talk and says, “I need some space.” What should you do?",
+    "options": [
+      "Keep forcing them to talk",
+      "Get angry and stop being their friend",
+      "Respect it and give them time",
+      "Tell everyone they are rude",
+      "Spam them with messages",
+      "Go to their house without asking"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 31,
+    "type": "EQ",
+    "text": "Which of these is the BEST way to express anger?",
+    "options": [
+      "“You are useless!”, shouted",
+      "“I feel hurt when you do that.”",
+      "Hitting the person",
+      "Silence for weeks",
+      "Posting about them online",
+      "Breaking things"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 32,
+    "type": "EQ",
+    "text": "You are happy because you did well in a test. What should you AVOID doing?",
+    "options": [
+      "Feeling proud",
+      "Sharing good news with family",
+      "Helping others prepare next time",
+      "Making fun of friends who scored less",
+      "Saying thank you to your teacher",
+      "Rewarding yourself with a break"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": 33,
+    "type": "EQ",
+    "text": "What does it mean to be a good listener?",
+    "options": [
+      "Talking while others speak",
+      "Looking at your phone",
+      "Paying attention and not interrupting",
+      "Thinking about something else",
+      "Walking away",
+      "Only waiting to speak next"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 34,
+    "type": "EQ",
+    "text": "Which of these is a healthy way to deal with sadness?",
+    "options": [
+      "Keeping it inside forever",
+      "Talking to someone you trust",
+      "Hurting yourself",
+      "Hurting others",
+      "Pretending you are always happy",
+      "Isolating for months"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 35,
+    "type": "EQ",
+    "text": "A younger child is crying because they lost in a game. What is a caring response?",
+    "options": [
+      "Laugh and say, “You are weak!”",
+      "Ignore them",
+      "Say, “It’s okay, losing happens. Want to play again?”",
+      "Tell others they are a baby",
+      "Take their toys",
+      "Record a video and share"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 36,
+    "type": "EQ",
+    "text": "Which phrase shows taking responsibility for your feelings?",
+    "options": [
+      "“You made me angry.”",
+      "“It’s all your fault.”",
+      "“I feel upset about what happened.”",
+      "“Everyone is against me.”",
+      "“No one understands me.”",
+      "“I never feel anything.”"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 37,
+    "type": "EQ",
+    "text": "You promised to help a friend but forgot. What should you do?",
+    "options": [
+      "Hide from them",
+      "Blame someone else",
+      "Admit you forgot and apologise",
+      "Say it was not important",
+      "Stop talking to them",
+      "Make fun of them"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 38,
+    "type": "EQ",
+    "text": "Emotional intelligence mainly helps you to:",
+    "options": [
+      "Do faster maths",
+      "Lift heavy weights",
+      "Understand and manage emotions",
+      "Run faster",
+      "Sleep less",
+      "Eat more food"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 39,
+    "type": "EQ",
+    "text": "When is it MOST important to control your emotions?",
+    "options": [
+      "When alone in your room",
+      "When playing with your pet",
+      "During conflicts or arguments",
+      "While brushing teeth",
+      "While watching TV",
+      "While sleeping"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 40,
+    "type": "EQ",
+    "text": "Which behaviour shows respect for others’ feelings?",
+    "options": [
+      "Interrupting them often",
+      "Listening and responding kindly",
+      "Using rude words",
+      "Making jokes about their fears",
+      "Forcing them to talk",
+      "Ignoring them completely"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 41,
+    "type": "SQ",
+    "text": "In a group project, what is good social behaviour?",
+    "options": [
+      "Doing nothing and expecting marks",
+      "Letting one person do all work",
+      "Sharing ideas and helping the team",
+      "Arguing until others agree",
+      "Not attending meetings",
+      "Submitting late on purpose"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 42,
+    "type": "SQ",
+    "text": "Which of these is a polite way to start a conversation with a teacher?",
+    "options": [
+      "“Hey you!”",
+      "“Listen!”",
+      "“Excuse me, may I ask something?”",
+      "Shouting their name",
+      "Clicking fingers",
+      "Ignoring them"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 43,
+    "type": "SQ",
+    "text": "You see a new student who knows no one. What is a good social action?",
+    "options": [
+      "Ignore them",
+      "Make jokes about them",
+      "Invite them to sit with you",
+      "Ask them many personal questions",
+      "Take their lunch",
+      "Tell others not to talk to them"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 44,
+    "type": "SQ",
+    "text": "Good manners at the dining table include:",
+    "options": [
+      "Talking with mouth full",
+      "Chewing loudly",
+      "Saying “please” and “thank you”",
+      "Throwing food",
+      "Pushing others",
+      "Grabbing food first"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 45,
+    "type": "SQ",
+    "text": "What is ‘teamwork’?",
+    "options": [
+      "Working alone always",
+      "Only one person working",
+      "People working together towards a common goal",
+      "Everyone doing different random things",
+      "No one listening to anyone",
+      "Only the leader working"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 46,
+    "type": "SQ",
+    "text": "In a discussion, how should you disagree respectfully?",
+    "options": [
+      "“You are stupid.”",
+      "“That is the worst idea.”",
+      "“I see your point, but I think…”",
+      "“You know nothing.”",
+      "Laugh loudly",
+      "Walk away silently"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 47,
+    "type": "SQ",
+    "text": "What is an example of good digital behaviour online?",
+    "options": [
+      "Sharing others’ photos without permission",
+      "Bullying in group chats",
+      "Using kind language and respecting privacy",
+      "Posting rumours",
+      "Using fake identity to hurt people",
+      "Spamming messages"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 48,
+    "type": "SQ",
+    "text": "You borrowed a book from a friend. What should you do after reading?",
+    "options": [
+      "Keep it",
+      "Send it to someone else without asking",
+      "Return it in good condition and say thank you",
+      "Find all pages",
+      "Write your name inside",
+      "Lose it and say nothing"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 49,
+    "type": "SQ",
+    "text": "Which behaviour helps you make good friends?",
+    "options": [
+      "Being honest and kind",
+      "Lying often",
+      "Teasing everyone",
+      "Ignoring people",
+      "Only talking about yourself",
+      "Taking others’ things"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": 50,
+    "type": "SQ",
+    "text": "When someone is speaking in a group, what should you do?",
+    "options": [
+      "Talk louder over them",
+      "Check your phone",
+      "Listen without interrupting",
+      "Walk away",
+      "Laugh at them",
+      "Sing a song"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 51,
+    "type": "SQ",
+    "text": "Being ‘socially responsible’ means:",
+    "options": [
+      "Littering anywhere",
+      "Ignoring rules",
+      "Helping keep public places clean",
+      "Breaking queues",
+      "Shouting in libraries",
+      "Misusing public property"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 52,
+    "type": "SQ",
+    "text": "Which statement shows respect for different cultures?",
+    "options": [
+      "My culture is the only correct one.",
+      "Other cultures are strange.",
+      "People have different cultures and that's okay.",
+      "Only my food is good.",
+      "We should all be the same.",
+      "I don't want to know about others."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 53,
+    "type": "SQ",
+    "text": "In a school assembly, good social behaviour is to:",
+    "options": [
+      "Talk loudly",
+      "Push others",
+      "Stand quietly and listen",
+      "Throw paper",
+      "Make jokes",
+      "Use your phone"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 54,
+    "type": "SQ",
+    "text": "If you accidentally bump into someone, what should you say?",
+    "options": [
+      "Move!",
+      "Nothing",
+      "Sorry.",
+      "It's your fault.",
+      "Laugh",
+      "Watch where you're going."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 55,
+    "type": "SQ",
+    "text": "Which of these best describes a 'leader' in a team?",
+    "options": [
+      "Someone who shouts the most",
+      "Someone who does nothing",
+      "Someone who guides, listens, and supports others",
+      "Someone who blames others",
+      "Someone who takes all credit",
+      "Someone who never works"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 56,
+    "type": "AQ",
+    "text": "You fail a test. What is the BEST response?",
+    "options": [
+      "Give up studying forever",
+      "Blame the teacher",
+      "Analyse mistakes and try again",
+      "Cheat next time",
+      "Tear the paper",
+      "Stop going to school"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 57,
+    "type": "AQ",
+    "text": "Adversity Quotient mainly measures:",
+    "options": [
+      "How fast you run",
+      "How tall you are",
+      "How you handle problems and challenges",
+      "How much money you have",
+      "How many friends you have",
+      "How many games you play"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 58,
+    "type": "AQ",
+    "text": "Which sentence shows a growth mindset?",
+    "options": [
+      "I can never improve.",
+      "I am just bad at this forever.",
+      "I can get better if I practise.",
+      "Only talented people succeed.",
+      "Trying is useless.",
+      "I should not ask for help."
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 59,
+    "type": "AQ",
+    "text": "During a difficult project, what should you do?",
+    "options": [
+      "Quit at the first problem",
+      "Try to understand the problem and seek help",
+      "Copy others’ work",
+      "Ignore the deadline",
+      "Blame your team",
+      "Do nothing"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 60,
+    "type": "AQ",
+    "text": "You lose an important match. A high AQ response is to:",
+    "options": [
+      "Cry for days and never play again",
+      "Insult the winners",
+      "Learn from mistakes and practise more",
+      "Say the referee cheated",
+      "Break sports equipment",
+      "Blame teammates only"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 61,
+    "type": "AQ",
+    "text": "Which habit builds resilience?",
+    "options": [
+      "Avoiding all challenges",
+      "Trying difficult tasks step by step",
+      "Only doing easy things",
+      "Giving up quickly",
+      "Not asking questions",
+      "Expecting others to solve problems"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 62,
+    "type": "AQ",
+    "text": "When something goes wrong, what is a helpful question to ask yourself?",
+    "options": [
+      "“Why am I unlucky?”",
+      "“Whose fault is this?”",
+      "“What can I learn from this?”",
+      "“Why try again?”",
+      "“Who can I blame?”",
+      "“Should I quit now?”"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 63,
+    "type": "AQ",
+    "text": "Which action shows low AQ?",
+    "options": [
+      "Trying again after failing",
+      "Asking for support",
+      "Giving up immediately when it is hard",
+      "Planning better next time",
+      "Staying calm",
+      "Learning new skills"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 64,
+    "type": "AQ",
+    "text": "You move to a new school. What is a resilient response?",
+    "options": [
+      "Refuse to talk to anyone",
+      "Compare it to your old school all the time",
+      "Slowly make new friends and adapt",
+      "Misbehave in class",
+      "Stop studying",
+      "Argue with teachers"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 65,
+    "type": "AQ",
+    "text": "Facing adversity means:",
+    "options": [
+      "Avoiding every problem",
+      "Fighting with everyone",
+      "Dealing with difficulties in life",
+      "Having no friends",
+      "Getting full marks always",
+      "Never asking questions"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 66,
+    "type": "AQ",
+    "text": "Which statement is TRUE about strong AQ?",
+    "options": [
+      "You never feel sad",
+      "You never fail",
+      "You keep trying even when things are hard",
+      "You never ask for help",
+      "You always pretend to be happy",
+      "You always win"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 67,
+    "type": "AQ",
+    "text": "Your science project did not work. What should you do?",
+    "options": [
+      "Throw it away angrily",
+      "Say science is useless",
+      "Check what went wrong and fix it",
+      "Blam your partner",
+      "Copy another project",
+      "Stop doing projects"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 68,
+    "type": "AQ",
+    "text": "Which activity can help you stay calm during tough times?",
+    "options": [
+      "Deep breathing",
+      "Shouting loudly",
+      "Arguing",
+      "Breaking things",
+      "Skipping sleep",
+      "Eating only junk food"
+    ],
+    "correctIndex": 0
+  },
+  {
+    "id": 69,
+    "type": "AQ",
+    "text": "High AQ students usually:",
+    "options": [
+      "Leave homework unfinished",
+      "Avoid all competition",
+      "Take challenges as opportunities to grow",
+      "Never plan their time",
+      "Blame others for everything",
+      "Quit at the first problem"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 70,
+    "type": "AQ",
+    "text": "You did badly in a subject you find hard. What is the BEST next step?",
+    "options": [
+      "Stop studying that subject",
+      "Miss the next class",
+      "Ask the teacher how you can improve",
+      "Hide your report",
+      "Lie to your parents",
+      "Insult the topper"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 71,
+    "type": "FQ",
+    "text": "Which is a NEED, not a WANT?",
+    "options": [
+      "New video game",
+      "Ice cream",
+      "Designer shoes",
+      "Healthy food and clean water",
+      "Fancy watch",
+      "Chocolate"
+    ],
+    "correctIndex": 3
+  },
+  {
+    "id": 72,
+    "type": "FQ",
+    "text": "Saving money means:",
+    "options": [
+      "Spending all at once",
+      "Keeping some money aside for future",
+      "Borrowing from everyone",
+      "Losing money",
+      "Hiding money and forgetting it",
+      "Only using coins"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 73,
+    "type": "FQ",
+    "text": "You get ₹500 as birthday money. What is a SMART choice?",
+    "options": [
+      "Spend all immediately",
+      "Send it to strangers",
+      "Save some and spend some",
+      "Tear the notes",
+      "Hide it in school",
+      "Throw it away"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 74,
+    "type": "FQ",
+    "text": "Which habit shows good financial behaviour?",
+    "options": [
+      "Not tracking spending",
+      "Borrowing money for small things always",
+      "Writing down expenses and savings",
+      "Buying everything you see",
+      "Ignoring prices",
+      "Hiding spending from parents"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 75,
+    "type": "FQ",
+    "text": "What does a simple budget help you do?",
+    "options": [
+      "Eat more food",
+      "Sleep less",
+      "Plan how to use money wisely",
+      "Get more friends",
+      "Win games",
+      "Avoid school"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 76,
+    "type": "FQ",
+    "text": "Which is an example of WASTEFUL spending?",
+    "options": [
+      "Buying needed school books",
+      "Paying bus fare",
+      "Buying 5 toys you never use",
+      "Paying exam fees",
+      "Buying uniform",
+      "Buying a notebook"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 77,
+    "type": "FQ",
+    "text": "Pocket money is BEST used for:",
+    "options": [
+      "Only junk food",
+      "Breaking things",
+      "Helpful items and some fun, with savings",
+      "Gambling",
+      "Lying about it",
+      "Buying things for fights"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 78,
+    "type": "FQ",
+    "text": "Financial Quotient mainly relates to:",
+    "options": [
+      "Running fast",
+      "Handling money wisely",
+      "Jumping high",
+      "Dancing",
+      "Singing",
+      "Sleeping"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 79,
+    "type": "FQ",
+    "text": "Which of these is a GOOD reason to save money?",
+    "options": [
+      "To waste it later",
+      "To show off",
+      "For future needs or emergencies",
+      "To fight with friends",
+      "To hide from parents",
+      "To lose it"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 80,
+    "type": "FQ",
+    "text": "If something is on 'discount', it usually means:",
+    "options": [
+      "Price is higher",
+      "Price is lower than usual",
+      "Product is free",
+      "You must buy it",
+      "It is fake",
+      "It is broken"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 81,
+    "type": "FQ",
+    "text": "Which pair correctly matches the term and meaning?",
+    "options": [
+      "Income – Money you spend",
+      "Expense – Money you earn",
+      "Savings – Money kept aside after expenses",
+      "Loan – Money you give as a gift",
+      "Budget – Money you lose",
+      "Price – Money you hide"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 82,
+    "type": "FQ",
+    "text": "You want to buy a book for ■300 but have only ■200. What is a wise decision?",
+    "options": [
+      "Steal the book",
+      "Borrow without asking",
+      "Save more money until you have enough",
+      "Argue with the shopkeeper",
+      "Tear a page",
+      "Give up reading forever"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 83,
+    "type": "FQ",
+    "text": "Which is an example of comparison shopping?",
+    "options": [
+      "Buying the first thing you see",
+      "Not checking price tags",
+      "Checking prices and quality in 2–3 shops",
+      "Asking no questions",
+      "Only choosing the most expensive",
+      "Buying because a friend said so"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 84,
+    "type": "FQ",
+    "text": "Interest on savings in a bank means:",
+    "options": [
+      "You pay the bank extra",
+      "The bank pays you extra for keeping money there",
+      "Money disappears",
+      "You lose money",
+      "You must spend more",
+      "It is only for adults"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 85,
+    "type": "FQ",
+    "text": "Good financial planning for a student includes:",
+    "options": [
+      "Hiding money in random places",
+      "Spending first, thinking later",
+      "Planning needs, wants, and savings",
+      "Borrowing daily from friends",
+      "Never saving anything",
+      "Ignoring money matters"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 86,
+    "type": "NQ",
+    "text": "Nature Quotient mainly relates to:",
+    "options": [
+      "Playing video games",
+      "Caring for the environment",
+      "Winning exams",
+      "Eating fast food",
+      "Sleeping all day",
+      "Watching TV"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 87,
+    "type": "NQ",
+    "text": "Which action helps protect the environment?",
+    "options": [
+      "Throwing plastic in rivers",
+      "Planting trees",
+      "Burning garbage in open",
+      "Wasting water",
+      "Leaving lights on",
+      "Using many plastic bags"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 88,
+    "type": "NQ",
+    "text": "Which of these is an example of ‘Reduce, Reuse, Recycle’?",
+    "options": [
+      "Using single-use plastic daily",
+      "Throwing bottles anywhere",
+      "Using a cloth bag instead of plastic",
+      "Keeping lights on when not needed",
+      "Leaving tap open",
+      "Burning paper"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 89,
+    "type": "NQ",
+    "text": "Which is a renewable source of energy?",
+    "options": [
+      "Coal",
+      "Petrol",
+      "Solar energy",
+      "Diesel",
+      "Natural gas",
+      "Plastic"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 90,
+    "type": "NQ",
+    "text": "Wasting water by leaving the tap running mainly affects:",
+    "options": [
+      "Marks in exams",
+      "Number of holidays",
+      "Availability of clean water for everyone",
+      "Colour of the sky",
+      "Speed of internet",
+      "Size of buildings"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 91,
+    "type": "NQ",
+    "text": "Which of these is GOOD for wild animals?",
+    "options": [
+      "Throwing plastic in forests",
+      "Cutting all trees",
+      "Protecting forests and their homes",
+      "Making loud noise near them",
+      "Feeding them junk food",
+      "Keeping them as pets always"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 92,
+    "type": "NQ",
+    "text": "Air pollution is mainly caused by:",
+    "options": [
+      "Reading books",
+      "Planting trees",
+      "Smoke from vehicles and factories",
+      "Drinking water",
+      "Sleeping early",
+      "Walking to school"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 93,
+    "type": "NQ",
+    "text": "Which practice saves electricity at home?",
+    "options": [
+      "Keeping fans on when not in room",
+      "Switching off lights when not needed",
+      "Keeping TV on all night",
+      "Using many chargers always",
+      "Playing music loudly all day",
+      "Opening fridge door for long"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 94,
+    "type": "NQ",
+    "text": "Why is planting trees important?",
+    "options": [
+      "They make more plastic",
+      "They increase noise",
+      "They give oxygen and support life",
+      "They reduce rainfall",
+      "They make air dirty",
+      "They block all sunlight always"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 95,
+    "type": "NQ",
+    "text": "Which waste should go into a dry-waste bin?",
+    "options": [
+      "Vegetable peels",
+      "Paper and plastic wrappers",
+      "Fruit leftovers",
+      "Garden leaves",
+      "Food waste",
+      "Egg shells"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 96,
+    "type": "NQ",
+    "text": "Which habit shows high Nature Quotient?",
+    "options": [
+      "Plucking flowers for fun daily",
+      "Scribbling on tree trunks",
+      "Carrying your own bottle and avoiding disposable cups",
+      "Leaving garbage in parks",
+      "Throwing wrappers out of car",
+      "Wasting tissue paper"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 97,
+    "type": "NQ",
+    "text": "Global warming mainly means:",
+    "options": [
+      "Only winters are longer",
+      "Earth’s average temperature is rising",
+      "Only nights are colder",
+      "Rain stops completely",
+      "All ice cream melts fast",
+      "More homework"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 98,
+    "type": "NQ",
+    "text": "Which transport choice is more eco-friendly?",
+    "options": [
+      "Going alone by car for very short distance",
+      "Using public transport or bicycle",
+      "Using loud motorbike for 500 m",
+      "Taking multiple cars for same trip",
+      "Racing on roads",
+      "Keeping engine on while parked"
+    ],
+    "correctIndex": 1
+  },
+  {
+    "id": 99,
+    "type": "NQ",
+    "text": "Recycling paper saves:",
+    "options": [
+      "Only money",
+      "Only time",
+      "Trees and energy",
+      "Only marks",
+      "Only fuel",
+      "Only water"
+    ],
+    "correctIndex": 2
+  },
+  {
+    "id": 100,
+    "type": "NQ",
+    "text": "Which daily action helps protect nature?",
+    "options": [
+      "Leaving tap on while brushing",
+      "Using two plates for one sandwich",
+      "Carrying a refillable water bottle",
+      "Throwing litter on road",
+      "Keeping AC on with windows open",
+      "Burning leaves instead of composting"
+    ],
+    "correctIndex": 2
+  }
+]

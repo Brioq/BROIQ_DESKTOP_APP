@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Count X</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Sidebar -->
+            <nav class="col-12 col-md-3 col-lg-3 col-xl-2 sidebar text-white px-4 py-3">
+                <a href="index.html" class="mb-3 d-block">
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="countX.html">
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html">
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="mindRush.html">
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html">
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html">
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink">
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="result.html">
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col px-3 py-3">
+                <div class="profileBar d-flex align-items-center justify-content-between position-relative">
+                    <h3 class="m-0 flex-grow-1 text-center headingText">Count X</h3>
+                </div>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-sm-8">
+                            <form class="customForm py-3" id="startTest">
+                                <div class="row justify-content-center align-items-center mb-3" id="categoryContainer">
+                                    <label class="form-label me-2 d-block text-center text-color-main fw-semibold">
+                                        Select Category
+                                    </label>
+                                    <!-- 1. Label + 2 Radio Buttons -->
+                                    <div class="col-sm-5">
+                                        <div class="form-check form-check-inline m-0 p-0 d-block bgSecondry rounded-2">
+                                            <label class="form-check-label fw-bold d-block px-3 py-2" for="practice">
+                                                <input class="form-check-input float-none m-0 mt-1 me-2" type="radio"
+                                                    name="category" id="practice" value="Practice">
+                                                Practice
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <div class="form-check form-check-inline m-0 p-0 d-block bgSecondry rounded-2">
+                                            <label class="form-check-label fw-bold d-block px-3 py-2" for="test">
+                                                <input class="form-check-input float-none m-0 mt-1 me-2" type="radio"
+                                                    name="category" id="test" value="Test">
+                                                Test</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 2. Label + Dropdown -->
+                                    <div class="col-sm-10">
+                                        <label for="OOP"
+                                            class="form-label d-block text-center text-color-main fw-semibold">Order of
+                                            Operation</label>
+                                        <select class="form-select bgSecondry text-white customDrop" id="OOP">
+                                            <option value="">Select &#43; &#8722; &#215; &#247;</option>
+                                            <option value="addition">Addition</option>
+                                            <option value="subtraction">Subtraction</option>
+                                            <option value="addandsub">Add & Sub</option>
+                                            <option value="multiplication">Multiplication</option>
+                                            <option value="division">Division</option>
+                                            <option value="mulanddiv">Mul & Div</option>
+                                            <option value="table">Table</option>
+                                            <option value="square">Square</option>
+                                            <option value="cubes">Cubes</option>
+                                            <option value="Ninja">Number Ninja</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center justify-content-center mb-3" id="BYS">
+                                    <label class="form-label d-block text-center text-color-main fw-semibold">
+                                        Build Your Sum
+                                    </label>
+                                    <!-- 3. Label + 2 Dropdowns -->
+                                    <div class="col-sm-5" id="substractionDiv">
+                                        <select class="form-select bgSecondry text-white customDrop" id="subsDigits">
+                                            <option value="">Digits</option>
+                                            <option value="1&2">1 & 2 Digit</option>
+                                            <option value="2&3">2 & 3 Digits</option>
+                                            <option value="3&4">3 & 4 Digits</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-5" id="digit1Div">
+                                        <select class="form-select bgSecondry text-white customDrop" id="Digits">
+                                            <option value="">Digits</option>
+                                            <option value="1">1 Digit</option>
+                                            <option value="2">2 Digits</option>
+                                            <option value="3">3 Digits</option>
+                                            <option value="4">4 Digits</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-5" id="digit2Div">
+                                        <select class="form-select bgSecondry text-white customDrop" id="Digits2">
+                                            <option value="">Digits</option>
+                                            <option value="1">1 Digit</option>
+                                            <option value="2">2 Digits</option>
+                                            <option value="3">3 Digits</option>
+                                            <option value="4">4 Digits</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-5" id="rowsDiv">
+                                        <select class="form-select bgSecondry text-white customDrop" id="Rows">
+                                            <option value="">Rows</option>
+                                            <option value="5">5 Rows</option>
+                                            <option value="10">10 Rows</option>
+                                            <option value="15">15 Rows</option>
+                                            <option value="20">20 Rows</option>
+                                            <option value="25">25 Rows</option>
+                                            <option value="30">30 Rows</option>
+                                            <option value="35">35 Rows</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 2. Label + Dropdown -->
+                                    <div class="col-sm-10">
+                                        <label for="Time"
+                                            class="form-label d-block text-center text-color-main fw-semibold">
+                                            Select Time
+                                        </label>
+                                        <select class="form-select bgSecondry text-white customDrop" id="Time">
+                                            <option value="">Minutes</option>
+                                            <option value="5">5 Minutes</option>
+                                            <option value="10">10 Minutes</option>
+                                            <option value="15">15 Minutes</option>
+                                            <option value="20">20 Minutes</option>
+                                            <option value="25">25 Minutes</option>
+                                            <option value="30">30 Minutes</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 4. Label + Dropdown -->
+                                    <div class="col-sm-10">
+                                        <label for="NQ"
+                                            class="form-label d-block text-center text-color-main fw-semibold">
+                                            Number of Questions
+                                        </label>
+                                        <select class="form-select bgSecondry text-white customDrop" id="NQ">
+                                            <option value="">Questions Count</option>
+                                            <option value="5">5 Questions</option>
+                                            <option value="10">10 Questions</option>
+                                            <option value="15">15 Questions</option>
+                                            <option value="20">20 Questions</option>
+                                            <option value="25">25 Questions</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 4. Label + Dropdown -->
+                                    <div class="col-sm-10 text-center">
+                                        <label for="TPQ"
+                                            class="form-label d-block text-center text-color-main fw-semibold">
+                                            Time Per Question
+                                        </label>
+                                        <div id="TPQ"></div>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-center mt-4">
+                                    <div class="col-sm-5 text-center">
+                                        <button class="startGameButton w-100" disabled>
+                                            Time to Win!
+                                            <span class="spinner-border spinner-border-sm ms-2 d-none"
+                                                role="status"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+</body>
+
+</html>

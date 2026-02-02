@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Class Room</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Sidebar -->
+            <nav class="col-12 col-md-3 col-lg-2 sidebar text-white px-4 py-3">
+                <a href="index.html" class="mb-3 d-block">
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="countX.html">
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html">
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="mindRush.html">
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html">
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html">
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink">
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="result.html">
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col px-3 py-3">
+                <div class="container">
+                    <div class="profileBar d-flex align-items-center justify-content-between mb-3 position-relative">
+                        <h3 class="m-0 flex-grow-1 text-center headingText">Class Room</h3>
+
+                        <button class="btn Refresh" type="button" id="Refresh">Refresh</button>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive rounded" id="classTableWrapper">
+                                <table id="classTable" class="table rounded m-0 text-center border-0">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Test Name</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Assigned Date</th>
+                                            <th scope="col">Expiry Date</th>
+                                            <th scope="col">Actions</th>
+                                            <th scope="col">Results</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        const startTest = (testId, token) => {
+            fetch("https://api.brioq.com/user/getQuestionsByTestId", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ testId: testId }),
+            })
+                .then((res) => res.json())
+                .then(data => {
+                    if (data.success === true) {
+                        localStorage.setItem("gameData", JSON.stringify(data));
+                        window.location.href = "gamePage.html"
+                    }
+                })
+                .catch(err => {
+                    console.error("Error:", err);
+                    window.electronAPI.showMessage("Something went wrong, try again later");
+                })
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem("authToken");
+            if (!token) {
+                window.electronAPI.showMessage("No Token Please login");
+                return;
+            }
+
+            const tableBody = document.querySelector("#classTable tbody");
+            const refreshBtn = document.getElementById("Refresh")
+            if (!tableBody) return;
+            tableBody.innerHTML = `<tr><td colspan="6">Loading data.....</td></tr>`;
+
+            const formatDate = isoDate => {
+                if (!isoDate) return "";
+                const date = new Date(isoDate);
+                const day = String(date.getDate()).padStart(2, "0");
+                const month = String(date.getMonth() + 1).padStart(2, "0"); // months are 0-indexed
+                const year = date.getFullYear();
+                return `${day}-${month}-${year}`;
+            };
+
+            // ✅ Operation name mapping (for better display)
+            const operationLabels = {
+                addition: "Addition",
+                subtraction: "Subtraction",
+                addandsub: "Add & Sub",
+                multiplication: "Multiplication",
+                division: "Division",
+                mulanddiv: "Mul & Div",
+                table: "Table",
+                square: "Square",
+                cubes: "Cubes",
+                ninja: "Number Ninja",
+                Ninja: "Number Ninja"
+            };
+
+            const fetchTests = () => {
+                tableBody.innerHTML = `<tr><td colspan="6">Loading data.....</td></tr>`;
+                fetch("https://api.brioq.com/user/getStudentAssignedTests", {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                })
+                    .then((res) => res.json())
+                    .then(data => {
+                        tableBody.innerHTML = "";
+                        if (!data.tests || data.tests.length === 0) {
+                            tableBody.innerHTML = `<tr><td colspan="6">No data found.</td></tr>`;
+                            return;
+                        }
+                        tableBody.innerHTML = data.tests.map(test => {
+                            let statusClass =
+                                test.status === "Expired" ? "ExpiredTextColor" :
+                                    test.status === "Completed" ? "CompTextColor" :
+                                        test.status === "Pending" ? "PendingTextColor" : "text-muted";
+                            const actionButton =
+                                test.status === "Completed" ? `<button class="btn btnCompleted" type="button">Completed</button>` :
+                                    test.status === "Pending" ? `<button class="btn btnPending" type="button" onClick="startTest('${test._id}','${token}')">Start Test</button>` :
+                                        test.status === "Expired" ? `<button class="btn btnExpired" type="button">Expired</button>` :
+                                            `<button class="btn btn-secondary" type="button" disabled>Unknown</button>`;
+
+                            const formattedOrder = test.orderOfOperation
+                                ?.split(',')
+                                .map(op => operationLabels[op.trim()] || op)
+                                .join(', ');
+                            return `
+                            <tr>
+                                <td scope="row">${formattedOrder}</td>
+                                <td><span class="${statusClass}">${test.status}</span></td>
+                                <td>${formatDate(test.assignedDate)}</td>
+                                <td>${formatDate(test.expiryDate)}</td>
+                                <td>${actionButton}</td>
+                                <td>${Number(test.resultPercent).toFixed(2)} %</td>
+                            </tr>
+                        `;
+
+                        }).join("");
+                    })
+                    .catch(err => {
+                        console.error("Error", err);
+                        tableBody.innerHTML = `<tr><td colspan="6">No data found.</td></tr>`;
+                    });
+            }
+            // 🔄 Refresh button click handler
+            refreshBtn.addEventListener("click", () => {
+                fetchTests();
+            });
+
+            // 🚀 Fetch tests on initial page load
+            fetchTests();
+        })
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Payment</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header class="comingSoonHeader">
+        <div class="d-flex justify-content-center align-items-center">
+            <a href="javascript:window.history.back()">Back</a>
+            <h3 class="m-0">Payment</h3>
+        </div>
+    </header>
+    <section class="text-center">
+        <div class="container">
+            <div class="row justify-content-center align-items-center minH500">
+                <div class="col-sm-6">
+                    <h2 class="mb-4 fw-bold headingText">Coming Soon</h2>
+                    <img src="images/comingSoon.png" alt="" class="img-fluid" />
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const checkApproval = async () => {
+            const token = localStorage.getItem("authToken");
+            if (!token) return;
+
+            try {
+                const response = await fetch("https://api.brioq.com/user/userStatus", {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+
+                if (data.progressStage === "approved") {
+                    window.location.href = "../app/index.html";
+                } else {
+                    console.log("something went wrong")
+                }
+            } catch (error) {
+                console.error("Error checking approval:", error);
+            }
+        };
+        checkApproval();
+        setInterval(checkApproval, 10000);
+    });
+</script>
+</html>

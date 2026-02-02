@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Congratulations</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+    <section class="bg-color-main mainSection position-relative">
+        <div class="homeRoute">
+            <button class="btn text-white" id="home" type="button"><i class="fa-solid fa-house  display-5"></i></button>
+        </div>
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="card congoCard">
+                    <img src="images/Congratulations.gif" alt="" class="img-fluid imgMain" id="congoGif" />
+                    <div class="congoCardContent px-2">
+                        <h4 class="fw-bold text-center" id="congoText"></h4>
+                        <p class="text-center congoCardText" id="congoCardText">
+                            You've Scored <span id="BroiqScore" style="color: green;">72</span>
+                            points
+                        </p>
+                    </div>
+                    <div class="d-flex border-top qaTotal">
+                        <div class="">
+                            <p class="m-0 numb">
+                                <img src="images/question.png" alt="question" class="img-fluid" />
+                                <span id="totalQ">25</span>
+                            </p>
+                            <p class="m-0"><small>Total Que</small></p>
+                        </div>
+                        <div class="">
+                            <p class="m-0 numb">
+                                <img src="images/correct.png" alt="question" class="img-fluid" />
+                                <span id="correctA">20</span>
+                            </p>
+                            <p class="m-0"><small>Correct</small></p>
+                        </div>
+                        <div class="">
+                            <p class="m-0 numb">
+                                <img src="images/cancel.png" alt="question" class="img-fluid" />
+                                <span id="wrong">5</span>
+                            </p>
+                            <p class="m-0"><small>Wrong</small></p>
+                        </div>
+                        <div class="">
+                            <p class="m-0 numb">
+                                <i class="fa-regular fa-circle-question"></i>
+                                <span id="wrongA">5</span>
+                            </p>
+                            <p class="m-0"><small>Unattempted</small></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button class="btn Replay" type="button" id="Replay">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="52" viewBox="0 0 48 52" fill="none">
+                            <path d="M18.7705 39.0066L33.9361 28.5199L18.7705 18.0332V39.0202V39.0066Z" fill="black" />
+                            <path
+                                d="M45.1362 16.5183C44.4969 15.3078 43.0008 14.8589 41.7902 15.4982C40.5933 16.1374 40.1309 17.6336 40.7701 18.8441C42.1983 21.5236 42.9464 24.5567 42.9464 27.6035C42.9464 37.8862 34.5815 46.251 24.2988 46.251C14.0161 46.251 5.65119 37.8862 5.65119 27.6035C5.65119 18.2457 12.5879 10.4928 21.5785 9.1735V11.8122C21.5785 12.4923 22.0545 12.7507 22.6258 12.3834L30.9227 7.13329C31.4939 6.76605 31.4939 6.18118 30.9227 5.81395L22.6258 0.577388C22.0545 0.210149 21.5785 0.468577 21.5785 1.14865V4.18177C9.85404 5.54192 0.713867 15.5254 0.713867 27.6035C0.713867 40.6064 11.2958 51.202 24.3124 51.202C37.329 51.202 47.9109 40.62 47.9109 27.6035C47.9109 23.7407 46.9588 19.905 45.1498 16.5183H45.1362Z"
+                                fill="black" />
+                        </svg>
+                        Replay
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- ✅ Toast box -->
+        <div class="toast-container position-fixed top-0 start-50 translate-middle-x"
+            style="top: 40px !important; z-index: 9999;">
+            <div id="showSuccessToast" class="toast align-items-center text-bg-success border-0 shadow" role="alert"
+                aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body d-flex align-items-center">
+                        <span id="scsMsg"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const resultData = JSON.parse(localStorage.getItem("resultData"));
+            const replayBtn = document.getElementById("Replay");
+            const congoCardText = document.getElementById("congoCardText");
+            let currentAudio;
+            const playResult = (fileName) => {
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                }
+                currentAudio = new Audio(`images/audio/${fileName}.mp3`);
+                currentAudio.play().catch(err => console.warn("Audio play blocked:", err));
+            }
+            if (resultData) {
+                const congoText = document.getElementById("congoText");
+                const motivText = document.getElementById("motivText");
+                const BroiqScore = document.getElementById("BroiqScore");
+                const totalQ = document.getElementById("totalQ");
+                const correctA = document.getElementById("correctA");
+                const wrong = document.getElementById("wrong");
+                const wrongA = document.getElementById("wrongA");
+                const congoGif = document.getElementById("congoGif");
+                if (resultData.result.type === "Practice" || resultData.result.type === "Replay Practice") {
+                    congoCardText.style.display = "none";
+                }
+
+                if (resultData.type === "mindRush") {
+                    congoCardText.style.display = "none";
+                    replayBtn.style.display = "none"
+                    const qaTotalDiv = document.querySelector(".qaTotal");
+
+                    if (qaTotalDiv) {
+                        const children = [...qaTotalDiv.children]; // Convert HTMLCollection to array
+                        const lastChild = children.pop();          // Remove last child from array
+
+                        // Hide last child
+                        lastChild.style.display = "none";
+
+                        // Set width 33% for remaining children
+                        children.forEach(child => child.style.width = "33.33%");
+                    }
+                }
+                BroiqScore.textContent = resultData.result.brioqPoints;
+                totalQ.textContent = resultData.result.totalQuestions || resultData.totalLength;
+                correctA.textContent = resultData.result.correctAnswers ?? resultData.correctCount;
+                wrongA.textContent = resultData.result.unanswered;
+                wrong.textContent = resultData.result.wrongAnswers ?? resultData.wrongCount;
+                if (resultData.result.percentage === 100 || resultData.percentage === 100) {
+                    congoText.textContent = "Congratulations";
+                    playResult("Congratulation");
+                } else if (resultData.result.percentage < 100 && resultData.result.percentage > 50 || resultData.percentage < 100 && resultData.percentage > 50) {
+                    congoText.textContent = "Great Job";
+                    congoGif.src = "images/Great_Job.gif"
+                    playResult("GreatJob");
+
+                } else if (resultData.result.percentage <= 50 || resultData.percentage <= 50) {
+                    congoText.textContent = "Don’t Give Up";
+                    congoGif.src = "images/Dont_Give_Up.gif"
+                    playResult("DontGiveup");
+                }
+                if (replayBtn && resultData?.isReplay === true) {
+                    replayBtn.style.display = "none";
+                }
+            }
+            const homeBtn = document.getElementById("home");
+            homeBtn?.addEventListener("click", () => {
+                localStorage.removeItem("gameData");
+                localStorage.removeItem("resultData");
+                if (resultData.type === "mindRush") {
+                    window.location.href = "mindRush.html";
+                } else {
+                    window.location.href = "index.html";
+                }
+            });
+            if (localStorage.getItem("successToastMessage") === "true") {
+                const toastEl = document.getElementById("showSuccessToast");
+                const scsMsg = document.getElementById("scsMsg");
+                if (resultData.type === "mindRush") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Well Played`
+                } else if (resultData.result.type === "Practice") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Practice Submitted Successfully`
+                } else if (resultData.result.type === "Self Test") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Self Test Submitted Successfully`
+                } else if (resultData.result.type === "Test") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Test Submitted Successfully`
+                } else if (resultData.result.type === "Replay Test") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Replay Test Submitted Successfully`
+                } else if (resultData.result.type === "Teacher Test") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Teacher Test Submitted Successfully`
+                } else if (resultData.result.type === "Replay Practice") {
+                    scsMsg.innerHTML = `<i class="fa-solid fa-circle-check me-2"></i> Replay Practice Submitted Successfully`
+                }
+                const toast = new bootstrap.Toast(toastEl, {
+                    animation: true,
+                    autohide: true,
+                    delay: 3000
+                });
+                toast.show();
+
+                // Remove the flag so it won't show again next time
+                localStorage.removeItem("successToastMessage");
+            }
+        });
+    </script>
+</body>
+
+</html>

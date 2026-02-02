@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Login</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+  </style>
+</head>
+
+<body>
+  <section class="bgImage mainSection align-items-start">
+    <div class="container-fluid">
+      <div class="row justify-content-center align-items-center">
+        <div class="col-lg-4 col-md-5 col-sm-6 col-12 bg-white rounded-5 p-4">
+          <div class="text-center">
+            <img src="images/BRIOQ_text_logo.png" alt="Logo" class="img-fluid mb-3" />
+          </div>
+          <form id="loginForm" class="mb-2">
+            <div class="mb-3 mt-3">
+              <input type="email" class="form-control primaryInput" id="email" placeholder="Enter email" name="email">
+              <small id="emailError" class="text-danger d-none">Please enter a valid email.</small>
+              <small id="emptyEmailError" class="text-danger d-none">Email is required.</small>
+            </div>
+            <div class="mb-3 position-relative">
+              <input type="password" class="form-control primaryInput" id="pwd" placeholder="Enter password"
+                name="pswd">
+              <i class="fa-solid fa-eye-slash togglePassword" id="togglePassword"></i>
+              <small id="pwdError" class="text-danger d-none">Password is required.</small>
+            </div>
+            <div class="form-check mb-3 d-flex  justify-content-between align-items-center">
+              <label class="form-check-label fw-semibold invisible">
+                <input class="form-check-input border-black" type="checkbox" id="remember" name="remember"> Remember me
+              </label>
+              <a href="forgotPassword.html" class=" fw-medium text-decoration-none text-danger">Forgot Password?</a>
+            </div>
+            <div class="text-center">
+              <button type="submit" class="btn loginBtn fw-bold w-100" id="loginBtn" disabled>
+                Login
+                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+              </button>
+            </div>
+          </form>
+          <div class="text-center askAcc">
+            <p>Don't have an account?</p>
+            <a href="register.html">Create an account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ✅ Bootstrap Logout Toast -->
+    <div class="toast-container position-fixed start-50 translate-middle-x" style="top: 80px; z-index: 9999;">
+      <div id="logoutToast" class="toast align-items-center text-bg-success border-0 shadow" role="alert"
+        aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center">
+            <i class="fa-solid fa-circle-check me-2"></i>
+            <span id="logoutToastMessage">Logout successful!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script type="module">
+    const showLogoutToast = (message = "You have logged out successfully!") => {
+      const toastEl = document.getElementById("logoutToast");
+      const toastMsg = document.getElementById("logoutToastMessage");
+
+      if (!toastEl || !toastMsg) {
+        console.error("❌ Logout toast element not found!");
+        return;
+      }
+
+      // Update message dynamically
+      toastMsg.textContent = message;
+
+      // Create Bootstrap toast instance
+      const toast = new bootstrap.Toast(toastEl, {
+        animation: true,
+        autohide: true,
+        delay: 3000 // Toast hides after 3 seconds
+      });
+
+      toast.show();
+    };
+    // ✅ Listen for logout toast event
+    window.electronAPI.onShowLogoutToast(() => {
+      showLogoutToast("You have logged out successfully!");
+    });
+  </script>
+</body>
+
+</html>

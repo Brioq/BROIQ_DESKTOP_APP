@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Game Page</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <section class="bg-color-header p-0 py-3 minHeight100">
+        <div class="container-fluid mb-3">
+            <div class="row justify-content-between align-items-center">
+                <div class="leftIcons col-sm-4 d-flex gap-3">
+                    <span class="backButton pt-3" id="backButton" type="button" data-bs-toggle="modal"
+                        data-bs-target="#backModal">
+                        <i class="fa-regular fa-circle-left"></i>
+                    </span>
+                </div>
+                <div class="col-sm-4 text-center" id="showTime">
+                    <div class="">
+                        <span class="d-inline-flex justify-content-center align-items-center gap-3 timerT">
+                            <img src="images/alarm.png" alt="alarm" class="img-fluid" style="width: 35px;" />
+                            <span class="timerOn">00:59</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="rightIcons col-sm-4 d-flex justify-content-end gap-3">
+                    <span class="volume pt-3">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <p class="text-center text-white fw-medium" id="gameCount">2 of 25</p>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-sm-2">
+                    <div class="text-center prev">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <p>Previous</p>
+                    </div>
+                </div>
+                <div class="col-sm-8">
+                    <div class="card justify-content-center align-items-center gameBoard mb-3">
+                        <h1 class="fw-bold m-0 p-3 countXGameQuestion" id="gameQuestions">1/2 of 10</h1>
+                    </div>
+                    <div class="">
+                        <form class="text-center" id="gameForm">
+                            <input type="text" name="gameAnswer" id="gameAnswer"
+                                class="form-control m-auto mb-3 w-50 shadow-none" placeholder="Enter Answer" />
+                            <button type="button" class="startGameButton">
+                                Submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="text-center skip">
+                        <i class="fa-solid fa-forward-step"></i>
+                        <p>Next</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="backModal">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <p class="fw-bold text-color-main">Do you wish to exit the game?</p>
+                        <button type="button" class="btn pCancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn pLogout" id="backIndex">Yes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+
+    <script>
+        // -------------------- Initialization --------------------
+        const gameData = JSON.parse(localStorage.getItem("gameData"));
+
+        const questions = gameData?.data?.questions || [];
+        const testId = gameData?.data?._id || gameData?.data?.testId;
+        const type = gameData?.data?.type;
+        const token = localStorage.getItem("authToken");
+
+        let currentIndex = 0;
+        const userAnswers = [];
+        const startTime = Date.now();
+
+        // DOM elements
+        const questionCountEl = document.querySelector("#gameCount");
+        const questionTextEl = document.querySelector("#gameQuestions");
+        const inputEl = document.getElementById("gameAnswer");
+        const showTimeSpace = document.getElementById("showTime");
+        const showTimePerQuestion = document.querySelector(".timerOn");
+        const prev = document.querySelector(".prev");
+        const skip = document.querySelector(".skip");
+        const gameForm = document.querySelector("#gameForm");
+        const submitBtn = document.querySelector(".startGameButton");
+        const volumeIcon = document.querySelector(".volume");
+
+        const skipSound = new Audio("images/audio/SkipButton_V2.mp3");
+        const prevSound = new Audio("images/audio/PreviousButton_V2.mp3");
+        const keySound = new Audio("images/audio/Keyboard_Sounds_Countx_V1.mp3");
+
+        let isSpeaking = false;
+        let currentUtterance = null;
+        let availableVoices = [];
+
+        const playAudio = (audio) => {
+            audio.currentTime = 0;
+            audio.play().catch(err => console.warn("sound blocked:", err));
+        };
+
+        const playKeySound = () => {
+            keySound.currentTime = 0;
+            keySound.play().catch(err => console.warn("sound blocked:", err));
+        };
+
+        // -------------------- Speech --------------------
+        const loadVoices = () => {
+            availableVoices = speechSynthesis.getVoices();
+            if (!availableVoices.length) {
+                speechSynthesis.onvoiceschanged = () => {
+                    availableVoices = speechSynthesis.getVoices();
+                };
+            }
+        };
+        loadVoices();
+
+        const getFemaleVoice = () => {
+            return (
+                availableVoices.find(v => /zira|female|woman|samantha|google us english/i.test(v.name)) ||
+                availableVoices.find(v => v.lang.startsWith("en"))
+            );
+        };
+
+        const stopSpeech = () => {
+            if (speechSynthesis.speaking || isSpeaking) {
+                speechSynthesis.cancel();
+                isSpeaking = false;
+                volumeIcon.classList.remove("text-warning");
+            }
+        };
+
+        const readQuestion = () => {
+            const question = questions[currentIndex]?.questionText;
+            if (!question) return;
+
+            if (isSpeaking) {
+                stopSpeech();
+                return;
+            }
+
+            const normalizedQuestion = question
+                .replace(/-/g, " minus ")
+                .replace(/\+/g, " plus ")
+                .replace(/\*/g, " multiplied by ")
+                .replace(/\//g, " divided by ")
+                .replace(/=/g, " equals ")
+                .replace(/\^/g, " to the power of ");
+
+            if (!availableVoices.length) {
+                setTimeout(readQuestion, 300);
+                return;
+            }
+
+            currentUtterance = new SpeechSynthesisUtterance(`What is ${normalizedQuestion}`);
+            currentUtterance.lang = "en-US";
+            currentUtterance.rate = 0.5;
+            currentUtterance.pitch = 1.1;
+            currentUtterance.voice = getFemaleVoice();
+
+            volumeIcon.classList.add("text-warning");
+            isSpeaking = true;
+
+            currentUtterance.onend = () => {
+                isSpeaking = false;
+                volumeIcon.classList.remove("text-warning");
+            };
+
+            speechSynthesis.speak(currentUtterance);
+        };
+
+        volumeIcon.addEventListener("click", readQuestion);
+
+        // -------------------- Timer --------------------
+        let totalSeconds = (gameData?.data?.selectTime || 0) * 60;
+        let timerInterval = null; // 🔴 CHANGED: initialized as null
+
+        const formatTime = (sec) => {
+            const min = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(min).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        };
+
+        const showWarningToast = (message) => {
+            const toast = document.createElement("div");
+            toast.textContent = message;
+            toast.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff4d4f;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 9999;
+        `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        };
+
+        // 🔴 ADDED: pause / resume helpers
+        const pauseTimer = () => {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        };
+
+        const resumeTimer = () => {
+            if (!timerInterval && totalSeconds > 0 && gameData?.data?.category !== "Practice") {
+                startTestTimer();
+            }
+        };
+
+        const startTestTimer = () => {
+            if (gameData?.data?.category === "Practice") {
+                showTimeSpace.style.display = "none";
+                return;
+            }
+
+            if (timerInterval) return; // 🔴 ADDED: prevent duplicate timers
+
+            showTimeSpace.style.display = "block";
+            showTimePerQuestion.textContent = formatTime(totalSeconds);
+
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                showTimePerQuestion.textContent = formatTime(totalSeconds);
+
+                if (totalSeconds === 60 && !userAnswers.some(a => a.answer)) {
+                    showWarningToast("Please submit at least one answer!");
+                }
+
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    showTimePerQuestion.textContent = "00:00";
+
+                    storeCurrentAnswer();
+
+                    const attempted = userAnswers.some(a => a.answer.trim() !== "");
+
+                    if (attempted) {
+                        showWarningToast("Time's up! Submitting your attempted answers...");
+                        submitTest();
+                    } else {
+                        setTimeout(() => window.location.href = "index.html", 2000);
+                    }
+                }
+            }, 1000);
+        };
+
+        // -------------------- Store Answer --------------------
+        const storeCurrentAnswer = () => {
+            const answerText = inputEl.value.trim();
+            const question = questions[currentIndex];
+
+            const index = userAnswers.findIndex(a => a.questionId === question._id);
+            if (index !== -1) {
+                userAnswers[index].answer = answerText;
+            } else {
+                userAnswers.push({ questionId: question._id, answer: answerText });
+            }
+        };
+
+        // -------------------- Render --------------------
+        const renderQuestion = () => {
+            stopSpeech();
+            const q = questions[currentIndex];
+            if (!q) return;
+
+            questionCountEl.textContent = `${currentIndex + 1} of ${questions.length}`;
+            questionTextEl.textContent = q.questionText;
+
+            const stored = userAnswers.find(a => a.questionId === q._id);
+            inputEl.value = stored ? stored.answer : "";
+        };
+
+        // -------------------- Navigation --------------------
+        const handlePrevious = () => {
+            playAudio(prevSound);
+            storeCurrentAnswer();
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        };
+
+        const handleSkip = () => {
+            playAudio(skipSound);
+            storeCurrentAnswer();
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                handleAnswerInput();
+            }
+        };
+
+        // -------------------- Submit --------------------
+        const submitTest = () => {
+            stopSpeech();
+            pauseTimer(); // 🔴 ADDED
+
+            const payload = {
+                testId,
+                type,
+                timeTaken: Math.floor((Date.now() - startTime) / 1000),
+                answers: userAnswers.filter(a => a.answer)
+            };
+
+            fetch("https://api.brioq.com/user/submitTest", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            })
+                .then(res => res.status === 200 ? res.json() : location.href = "index.html")
+                .then(data => {
+                    localStorage.setItem("resultData", JSON.stringify(data));
+                    window.location.href = "congoPage.html";
+                });
+        };
+
+        const handleAnswerInput = () => {
+            storeCurrentAnswer();
+
+            if (currentIndex < questions.length - 1 && totalSeconds > 0) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                const attempted = userAnswers.some(a => a.answer.trim() !== "");
+                if (!attempted) {
+                    showWarningToast("Please attempt at least 1 Question");
+                    return;
+                }
+                submitTest();
+            }
+        };
+
+        // -------------------- Events --------------------
+        prev.addEventListener("click", handlePrevious);
+        skip.addEventListener("click", handleSkip);
+        submitBtn.addEventListener("click", handleAnswerInput);
+        gameForm.addEventListener("submit", e => e.preventDefault());
+        document.addEventListener("keydown", playKeySound);
+
+        // 🔴 ADDED: Alt+Tab / Window switch handling
+        window.addEventListener("blur", () => {
+            pauseTimer();
+            stopSpeech();
+        });
+
+        window.addEventListener("focus", resumeTimer);
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                pauseTimer();
+                stopSpeech();
+            } else {
+                resumeTimer();
+            }
+        });
+
+        // -------------------- Init --------------------
+        renderQuestion();
+        startTestTimer();
+
+        const backIndex = document.getElementById("backIndex");
+        backIndex.addEventListener("click", () => {
+            localStorage.removeItem("gameData");
+            window.location.href = "index.html";
+        });
+
+        // Pause/resume timer when back confirmation modal is shown or hidden
+        const backModal = document.getElementById("backModal");
+
+        backModal.addEventListener("show.bs.modal", () => {
+            stopSpeech();
+            pauseTimer(); // 🔴 CHANGED (was clearInterval inline)
+        });
+
+        backModal.addEventListener("hidden.bs.modal", () => {
+            resumeTimer(); // 🔴 CHANGED
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

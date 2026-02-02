@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Q Score</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Sidebar -->
+            <nav class="col-12 col-md-3 col-lg-2 sidebar text-white px-4 py-3">
+                <a href="index.html" class="mb-3 d-block">
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="countX.html">
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html">
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="mindRush.html">
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html">
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html">
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink">
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="result.html">
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <main class="col px-3 py-3">
+                <div class="container">
+                    <div class="profileBar d-flex align-items-center justify-content-between mb-3 position-relative">
+                        <h3 class="m-0 flex-grow-1 text-center headingText">Q Score</h3>
+                        <button class="btn Refresh" type="button" id="Refresh">Refresh</button>
+                    </div>
+                </div>
+                <div class="container">
+                    <div class="row justify-content-around mb-3">
+                        <div class="col-sm-3">
+                            <div class="card border-0 text-center totalTest">
+                                <p>Total Test</p>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="card border-0 text-center totalBrioq">
+                                <p>Total Brioq</p>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="card border-0 text-center totalHours">
+                                <p>Total Hours</p>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive rounded" id="resultTableWrapper">
+                                <table id="resultTable" class="table rounded m-0 text-center border-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Type</th>
+                                            <th>Score</th>
+                                            <th>Brioq</th>
+                                            <th>Hours</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>English</td>
+                                            <td>Test</td>
+                                            <td>25 min</td>
+                                            <td>25 min</td>
+                                            <td>Practice</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            loadReport();
+            document.getElementById("Refresh").addEventListener("click", loadReport);
+        });
+
+        async function loadReport() {
+            const token = localStorage.getItem("authToken");
+            if (!token) {
+                window.electronAPI.showMessage("No Token — please login first");
+                return;
+            }
+
+            const tableBody = document.querySelector("#resultTable tbody");
+            tableBody.innerHTML = `<tr><td colspan="5">Loading...</td></tr>`;
+
+            const formatDate = (d) => {
+                const date = new Date(d);
+                return `${String(date.getDate()).padStart(2, "0")}-${String(date.getMonth() + 1).padStart(2, "0")}-${date.getFullYear()}`;
+            };
+
+            try {
+                const res = await fetch("https://api.brioq.com/user/getStudentReport", {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+
+                const data = (await res.json()).data || {};
+                const {
+                    dailyScores = [],
+                    totalBrioq = 0,
+                    totalHours = 0,   // 👈 assume number by default
+                    totalTests = 0
+                } = data;
+
+                /* ---------------- SAFE HOURS FORMAT ---------------- */
+                let formattedHours = "0 min";
+
+                if (typeof totalHours === "number") {
+                    const hr = Math.floor(totalHours / 60);
+                    const min = totalHours % 60;
+                    formattedHours = hr ? `${hr} hr${min ? " " + min + " min" : ""}` : `${min} min`;
+                }
+                else if (typeof totalHours === "string") {
+                    const minutes = parseFloat(totalHours);
+                    if (!isNaN(minutes)) {
+                        const hr = Math.floor(minutes / 60);
+                        const min = minutes % 60;
+                        formattedHours = hr ? `${hr} hr${min ? " " + min + " min" : ""}` : `${min} min`;
+                    }
+                }
+
+                /* ---------------- UPDATE SUMMARY CARDS ---------------- */
+                document.querySelector(".totalTest span").textContent = totalTests;
+                document.querySelector(".totalBrioq span").textContent = totalBrioq;
+                document.querySelector(".totalHours span").textContent = formattedHours;
+
+                /* ---------------- TABLE DATA ---------------- */
+                if (!dailyScores.length) {
+                    tableBody.innerHTML = `<tr><td colspan="5">No records found</td></tr>`;
+                    return;
+                }
+
+                tableBody.innerHTML = dailyScores.map(i => `
+                <tr>
+                    <td>${formatDate(i.date)}</td>
+                    <td>${i.type}</td>
+                    <td>${i.test}</td>
+                    <td>${i.brioq}</td>
+                    <td>${i.hours}</td>
+                </tr>
+            `).join("");
+
+            } catch (err) {
+                console.error(err);
+                tableBody.innerHTML = `<tr><td colspan="5" class="text-danger">Error loading data</td></tr>`;
+            }
+        }
+    </script>
+
+
+</body>
+
+</html>

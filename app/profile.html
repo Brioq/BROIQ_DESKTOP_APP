@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Profile</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Slick CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css" />
+
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    .loader-wrapper {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        /* or your theme color */
+        z-index: 9999;
+    }
+
+    .loader {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #ddd;
+        border-top-color: #000546;
+        /* green */
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+</style>
+
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <nav class="col-12 col-md-3 col-lg-2 sidebar text-white px-4 py-3">
+                <a href="index.html" class="mb-3 d-block">
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item ">
+                        <a class="nav-link text-white" href="countX.html">
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html">
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="mindRush.html">
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html">
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html">
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink">
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="result.html">
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <main class="col px-3 py-3  position-relative">
+                <div id="loader" class="loader-wrapper">
+                    <div class="loader"></div>
+                </div>
+                <div class="profileBar d-flex align-items-center justify-content-between position-relative mb-5">
+                    <h3 class="m-0 flex-grow-1 text-center headingText">Profile</h3>
+                    <button class="btn logoutBtn rounded-circle d-block" type="button" data-bs-toggle="modal"
+                        data-bs-target="#logoutModal">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+                <div class="container">
+                    <div class="row justify-content-center mb-3">
+                        <div class="col-sm-5">
+                            <div class="card p-3 border-0 shadow mt-2 rounded-5" id="profileCard">
+                                <div class="text-center">
+                                    <img src="" alt="Profile" id="profileImage" class="img-fluid" />
+                                </div>
+                                <div id="profileName" class="text-center">
+                                    <h4>
+                                        <span id="firstName">1</span> <span id="lastName">1</span>
+                                    </h4>
+                                </div>
+                                <div id="profileEmail"
+                                    class="d-flex align-items-center column-gap-3 border-bottom py-2 mb-2">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <div class="">
+                                        <p class="m-0">Email</p>
+                                        <h5 id="userEmail" class="m-0">1</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center column-gap-3 border-bottom py-2 mb-2">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <div class="">
+                                        <p class="m-0">Mobile</p>
+                                        <h5 class="m-0" id="mobileNo">1</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center column-gap-3 border-bottom py-2 mb-2">
+                                    <i class="fa-solid fa-user"></i>
+                                    <div class="">
+                                        <p class="m-0">Age</p>
+                                        <h5 class="m-0" id="userAge">1</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center column-gap-3 border-bottom py-2 mb-2">
+                                    <i class="fa-solid fa-circle-user"></i>
+                                    <div class="">
+                                        <p class="m-0">Gender</p>
+                                        <h5 class="m-0 text-capitalize" id="userGender">1</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center column-gap-3 border-bottom py-2 mb-2">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <div class="">
+                                        <p class="m-0">Location</p>
+                                        <h5 class="m-0" id="userLocation">1</h5>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center column-gap-3 py-2 mb-2">
+                                    <i class="fa-solid fa-signal"></i>
+                                    <div class="">
+                                        <p class="m-0">Level</p>
+                                        <h5 class="m-0" id="userLevel">1</h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="card px-4 py-3 border-0 shadow mt-2 rounded-5 subsDetails position-relative">
+                                <span id="status" class="subStatus"></span>
+                                <h5 class="mb-2">Subscription Details</h5>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fa-solid fa-credit-card"></i>
+                                    <div class="">
+                                        <p class="m-0">Price</p>
+                                        <p class="m-0 fw-bold" id="subsPrice"></p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    <div class="">
+                                        <p class="m-0">Validity</p>
+                                        <p class="m-0 fw-bold" id="subsValidity"></p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-wallet"></i>
+                                    <div class="">
+                                        <p class="m-0">Payment Method</p>
+                                        <p class="m-0 fw-bold" id="subsMethod"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="my-4 card px-4 py-2 shadow border-0 rounded-4">
+                                <p id="tierRankMessage" class="mb-3">
+                                </p>
+                                <!-- Slick Slider -->
+                                <h5 class="m-0">Brioq Medals</h5>
+                                <div id="CoinSlider">
+                                    <div class="coin-slider">
+                                        <div class="coin-slide" data-tier="Bronze">
+                                            <img src="images/Bronze_Coin.png" alt="">
+                                            <span class="m-0">Bronze</span>
+                                        </div>
+                                        <div class="coin-slide" data-tier="Silver">
+                                            <img src="images/Silver_Coin.png" alt="">
+                                            <span class="m-0">Silver</span>
+                                        </div>
+                                        <div class="coin-slide" data-tier="Gold">
+                                            <img src="images/Gold_Coin.png" alt="">
+                                            <span class="m-0">Gold</span>
+                                        </div>
+                                        <div class="coin-slide" data-tier="Diamond">
+                                            <img src="images/Diamond.png" alt="">
+                                            <span class="m-0">Diamond</span>
+                                        </div>
+                                        <div class="coin-slide" data-tier="Supreme">
+                                            <img src="images/Scholar.png" alt="">
+                                            <span class="m-0">Supreme</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- The Modal -->
+    <div class="modal fade" id="logoutModal">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-body text-center">
+                    <p class="fw-bold text-color-main">Are you sure you want to Logout ?</p>
+                    <button type="button" class="btn pCancel" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn pLogout" id="pLogout">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("loader").style.display = "flex";
+            const firstName = document.getElementById("firstName");
+            const lastName = document.getElementById("lastName");
+            const userEmail = document.getElementById("userEmail");
+            const mobileNo = document.getElementById("mobileNo");
+            const userAge = document.getElementById("userAge");
+            const userGender = document.getElementById("userGender");
+            const userLocation = document.getElementById("userLocation");
+            const userLevel = document.getElementById("userLevel");
+            const pLogout = document.getElementById("pLogout");
+            const subsPrice = document.getElementById("subsPrice");
+            const subsValidity = document.getElementById("subsValidity");
+            const subsMethod = document.getElementById("subsMethod");
+            const status = document.getElementById("status");
+            const tierRankMessage = document.getElementById("tierRankMessage");
+            const profileImage = document.getElementById("profileImage");
+            const token = localStorage.getItem("authToken");
+
+            if (!token) return;
+
+            const tierGifs = {
+                Bronze: "images/gif/Bronze_Coin_Animation.gif",
+                Silver: "images/gif/Silver_Coin_Animation.gif",
+                Gold: "images/gif/Gold_Coin_Animation.gif",
+                Diamond: "images/gif/Daimond_Animation.gif",
+                Supreme: "images/gif/Scholars_Hat_Animation.gif"
+            };
+
+            const formatDate = (iso) => {
+                const d = new Date(iso);
+                return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+            };
+
+            Promise.all([
+                fetch("https://api.brioq.com/user/getProfile", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                }),
+                fetch("https://api.brioq.com/user/userStatus", {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    }
+                })
+            ])
+                .then(async ([profileRes, userRes]) => {
+                    const profileData = await profileRes.json();
+                    const userData = await userRes.json();
+
+                    if (profileData.data) {
+                        firstName.textContent = profileData.data.firstName;
+                        lastName.textContent = profileData.data.lastName;
+                        userEmail.textContent = profileData.data.email;
+                        userAge.textContent = profileData.data.age;
+                        userLocation.textContent = profileData.data.location?.name || "";
+                        userLevel.textContent = profileData.data.level;
+                        mobileNo.textContent = profileData.data.mobile;
+                        userGender.textContent = profileData.data.gender;
+                        if (profileData.data.gender === "female") {
+                            profileImage.src = "images/female.png"
+                        } else {
+                            profileImage.src = "images/male.png"
+                        }
+                    }
+
+                    if (userData.subscription) {
+                        subsPrice.textContent = userData.subscription.price;
+                        subsValidity.textContent = `${formatDate(userData.subscription.startDate)} - ${formatDate(userData.subscription.endDate)}`;
+                        subsMethod.textContent = userData.subscription.paymentType;
+                        status.textContent = userData.subscription.status;
+                        tierRankMessage.textContent = userData.progressMessage;
+                    }
+
+                    // attach init handler BEFORE calling slick()
+                    $('.coin-slider')
+                        .on('init', function (event, slick) {
+                            // pass the slick instance to the helper
+                            highlightActiveTier(userData, slick);
+                        })
+                        .slick({
+                            slidesToShow: 3,
+                            slidesToScroll: 1,
+                            arrows: false,
+                            infinite: false,
+                            dots: false,
+                            draggable: true,
+                        });
+
+                    // fallback in case init already fired before fetching data
+                    setTimeout(() => highlightActiveTier(userData), 10);
+                })
+                .catch(err => console.error("fetch error:", err))
+                .finally(() => {
+                    document.getElementById("loader").style.display = "none";
+                });
+            // main helper - tries to use the slick instance if available
+            function highlightActiveTier(userData, slickInstance = null) {
+                if (!userData || !userData.tier) return;
+                const tier = userData.tier;
+
+                // remove previous classes
+                document.querySelectorAll('.coin-slide').forEach(s => s.classList.remove('active-slide'));
+                document.querySelectorAll('.slick-slide').forEach(s => s.classList.remove('active-slide'));
+
+                // try to get slick instance if not passed
+                let slick = slickInstance;
+                try {
+                    if (!slick) slick = $('.coin-slider').slick('getSlick');
+                } catch (e) {
+                    slick = null;
+                }
+
+                // Build an array of slick wrapper elements we can inspect
+                let slickWrappers = [];
+                if (slick && slick.$slides) {
+                    slickWrappers = Array.from(slick.$slides);
+                } else {
+                    // fallback to DOM slick wrappers
+                    slickWrappers = Array.from(document.querySelectorAll('.coin-slider .slick-slide, .coin-slider + .slick-list .slick-slide, .slick-slide'));
+                }
+
+                // find index inside slick wrappers where that wrapper contains a .coin-slide with matching data-tier
+                let foundIndex = -1;
+                for (let i = 0; i < slickWrappers.length; i++) {
+                    const wrapper = slickWrappers[i];
+                    if (!wrapper) continue;
+                    if (wrapper.querySelector(`.coin-slide[data-tier='${tier}']`) || wrapper.querySelector(`[data-tier='${tier}']`)) {
+                        foundIndex = i;
+                        break;
+                    }
+                }
+
+                // fallback: look for original .coin-slide element and try to map by data-slick-index
+                if (foundIndex === -1) {
+                    const origSlides = Array.from(document.querySelectorAll('.coin-slide'));
+                    const origIndex = origSlides.findIndex(s => s.getAttribute('data-tier') === tier);
+                    if (origIndex >= 0) {
+                        // try to find a slick wrapper with data-slick-index === origIndex
+                        const wrapperByIndex = document.querySelector(`.slick-slide[data-slick-index='${origIndex}']`);
+                        if (wrapperByIndex) {
+                            foundIndex = Array.from(wrapperByIndex.parentNode.children).indexOf(wrapperByIndex);
+                        } else {
+                            // fallback to using the original index as a guess
+                            foundIndex = origIndex;
+                        }
+                    }
+                }
+
+                if (foundIndex === -1) {
+                    console.warn("Could not locate a slide for tier:", tier);
+                    return;
+                }
+
+                // compute slidesToShow and slideCount
+                let slidesToShow;
+                let slideCount = slick && (typeof slick.slideCount === 'number') ? slick.slideCount : slickWrappers.length;
+                if (slick && slick.options && typeof slick.options.slidesToShow === 'number') slidesToShow = slick.options.slidesToShow;
+                slidesToShow = Math.min(slidesToShow, slideCount);
+
+                const maxStartIndex = Math.max(0, slideCount - slidesToShow);
+                const goIndex = Math.min(foundIndex, maxStartIndex);
+
+                // add active class to the original .coin-slide
+                const originalSlide = document.querySelector(`.coin-slide[data-tier='${tier}']`);
+                if (originalSlide) {
+                    originalSlide.classList.add('active-slide');
+                    // update its GIF
+                    const img = originalSlide.querySelector('img');
+                    if (img && tierGifs[tier]) img.src = tierGifs[tier];
+                }
+
+                // add active class and update GIF for the slick wrapper we found (if any)
+                const wrapperToActivate = slickWrappers[foundIndex];
+                if (wrapperToActivate) {
+                    wrapperToActivate.classList.add('active-slide');
+                    const innerImg = wrapperToActivate.querySelector('img');
+                    if (innerImg && tierGifs[tier]) innerImg.src = tierGifs[tier];
+                }
+
+                try {
+                    $('.coin-slider').slick('slickGoTo', goIndex);
+                } catch (e) {
+                    console.warn("slickGoTo failed, maybe slick not ready yet; will retry once.");
+                    // retry shortly
+                    setTimeout(() => {
+                        try { $('.coin-slider').slick('slickGoTo', goIndex); }
+                        catch (err) { console.error("retry failed:", err); }
+                    }, 250);
+                }
+            }
+
+
+            if (pLogout) {
+                pLogout.addEventListener("click", () => {
+                    localStorage.removeItem("authToken");
+                    localStorage.removeItem("studentId");
+                    localStorage.clear();
+                    sessionStorage.removeItem("tempPassword");
+                    window.electronAPI.closeWebSocket();
+                    window.electronAPI.restoreLoginWindow();
+                });
+            }
+        });
+    </script>
+
+
+
+
+</body>
+
+</html>

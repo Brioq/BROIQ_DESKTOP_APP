@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Game Page</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    #pageLoader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #000546;
+        /* Change if needed */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    #pageLoader.hidden {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease-out, visibility 0.4s ease-out;
+    }
+</style>
+
+<body>
+    <div id="pageLoader">
+        <div class="spinner-border text-light" role="status"></div>
+    </div>
+
+    <section class="bg-color-header p-0 py-3 minHeight100">
+        <div class="container-fluid mb-3">
+            <div class="row justify-content-between align-items-center">
+                <div class="leftIcons col-sm-4 d-flex gap-3">
+                    <span class="backButton pt-3" id="backButton" type="button" data-bs-toggle="modal"
+                        data-bs-target="#backModal">
+                        <i class="fa-regular fa-circle-left"></i>
+                    </span>
+                </div>
+                <div class="col-sm-4 text-center" id="showTime">
+                    <div class="">
+                        <span class="d-inline-flex justify-content-center align-items-center gap-3 timerT">
+                            <img src="images/alarm.png" alt="alarm" class="img-fluid" style="width: 35px;" />
+                            <span class="timerOn">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="rightIcons col-sm-4 d-flex justify-content-end gap-3">
+                    <span class="volume pt-3">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-sm-8">
+                    <div class="card justify-content-center align-items-center gameBoard mb-3">
+                        <h1 class="fw-bold m-0 p-3 mindRushGameQuestions" id="gameQuestions">1/2 of 10</h1>
+                    </div>
+                    <div class="" id="gameAnswerWrap">
+                        <form class="text-center" id="gameForm">
+                            <input type="text" name="gameAnswer" id="gameAnswer"
+                                class="form-control m-auto mb-3 w-50 shadow-none" placeholder="Enter Answer" />
+                            <button type="button" class="startGameButton" id="submitButton">
+                                Submit
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="backModal">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <p class="fw-bold text-color-main">Do you wish to exit the game?</p>
+                        <button type="button" class="btn pCancel" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn pLogout" id="backIndex">Yes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loader = document.getElementById("pageLoader");
+
+            /* ---------------- SOUND HANDLING ---------------- */
+            const pageLoadSound = new Audio("images/audio/mindRushGameplayScreen_V1.mp3");
+            pageLoadSound.preload = "auto";
+            pageLoadSound.loop = true;
+            pageLoadSound.currentTime = 0;
+
+            const volumeBtn = document.querySelector(".volume i");
+            let isSoundOn = true;
+
+            pageLoadSound.play().catch(err => console.warn("Sound play failed:", err));
+
+            volumeBtn.addEventListener("click", () => {
+                if (isSoundOn) {
+                    pageLoadSound.pause();
+                    isSoundOn = false;
+                    volumeBtn.classList.replace("fa-volume-high", "fa-volume-xmark");
+                } else {
+                    pageLoadSound.play().catch(() => { });
+                    isSoundOn = true;
+                    volumeBtn.classList.replace("fa-volume-xmark", "fa-volume-high");
+                }
+            });
+
+            /* ---------------- GAME DATA ---------------- */
+            const gameData = JSON.parse(localStorage.getItem("gameData"));
+            if (!gameData || !gameData.data.sequence) {
+                console.error("No gameData found in localStorage");
+                return;
+            }
+
+            const questionEl = document.getElementById("gameQuestions");
+            const answerEl = document.getElementById("gameAnswer");
+            const submitBtn = document.getElementById("submitButton");
+            const timerEl = document.querySelector(".timerOn");
+            const formEl = document.getElementById("gameForm");
+
+            let timeLeft = gameData.data.totalTime || 10;
+            const originalQuestion = gameData.data.sequence;
+
+            /* ---------------- PREVENT PAGE RELOAD (FIX) ---------------- */
+            formEl.addEventListener("submit", (e) => {
+                e.preventDefault(); // ✅ STOPS PAGE RELOAD ON ENTER
+            });
+
+
+            /* ---------------- INITIAL UI SETUP ---------------- */
+            questionEl.textContent = originalQuestion;
+            answerEl.disabled = true;
+            submitBtn.disabled = true;
+
+            // Prevent copy/paste
+            ["copy", "paste", "cut", "dragstart", "drop"].forEach(evt =>
+                answerEl.addEventListener(evt, e => e.preventDefault())
+            );
+
+            // Only alphanumeric input
+            const maxChars = originalQuestion.length;
+            answerEl.setAttribute("maxlength", maxChars);
+            answerEl.addEventListener("input", e => {
+                e.target.value = e.target.value.replace(/[^a-zA-Z0-9]/g, "").slice(0, maxChars);
+            });
+
+            // Keyboard click sound
+            const keySoundClick = new Audio("images/audio/Keyboard_Sounds_Countx_V1.mp3");
+            keySoundClick.preload = "auto";
+            keySoundClick.volume = 0.4;
+            answerEl.addEventListener("keydown", event => {
+                if (event.key.length === 1) {
+                    const sound = keySoundClick.cloneNode();
+                    sound.volume = 0.4;
+                    sound.play().catch(() => { });
+                }
+            });
+
+            /* ---------------- TIMER LOGIC ---------------- */
+            let countdown;
+            let isPaused = false;
+
+            // Prevent flicker: Show initial time immediately
+            timerEl.textContent = `00:${timeLeft < 10 ? "0" + timeLeft : timeLeft}`;
+
+            const startTimer = () => {
+                countdown = setInterval(() => {
+                    if (isPaused) return;
+
+                    timeLeft--; // Decrement first
+
+                    if (timeLeft >= 0) {
+                        timerEl.textContent = `00:${timeLeft < 10 ? "0" + timeLeft : timeLeft}`;
+                    }
+
+                    if (timeLeft < 0) {
+                        clearInterval(countdown);
+                        questionEl.textContent = "*******";
+                        answerEl.disabled = false;
+                        submitBtn.disabled = false;
+                        timerEl.textContent = "Time’s up!";
+                    }
+                }, 1000);
+            };
+
+            /* ---------------- START TIMER AFTER LOADER ---------------- */
+            window.onload = () => {
+                setTimeout(() => {
+                    loader.classList.add("hidden");
+                    startTimer(); // Start timer once loader disappears
+                }, 300);
+            };
+
+            /* ---------------- SUBMIT ANSWER ---------------- */
+            submitBtn.addEventListener("click", async e => {
+                e.preventDefault();
+                const userAnswer = answerEl.value.trim();
+
+                if (!userAnswer) {
+                    window.electronAPI?.showMessage?.("Please enter a valid answer!");
+                    return;
+                }
+
+                const payload = { original: originalQuestion, userInput: userAnswer };
+                const token = localStorage.getItem("authToken");
+
+                try {
+                    const res = await fetch("https://api.brioq.com/user/verifyMindRush", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!res.ok) throw new Error("Failed to submit answer");
+
+                    const data = await res.json();
+                    if (res.status === 200 && data) {
+                        localStorage.removeItem("gameData");
+                        const updatedData = { ...data.data, type: "mindRush" };
+                        localStorage.setItem("resultData", JSON.stringify(updatedData));
+                        localStorage.setItem("successToastMessage", "true");
+                        window.location.href = "congoPage.html";
+                    }
+                } catch (error) {
+                    console.error("API error:", error);
+                    alert("Failed to submit answer. Please try again.");
+                }
+            });
+
+            /* ---------------- BACK MODAL PAUSE LOGIC ---------------- */
+            const backButton = document.getElementById("backButton");
+            const cancelButton = document.querySelector(".pCancel");
+            const backIndex = document.getElementById("backIndex");
+
+            backButton.addEventListener("click", () => {
+                isPaused = true;
+            });
+
+            cancelButton.addEventListener("click", () => {
+                isPaused = false;
+            });
+
+            backIndex.addEventListener("click", () => {
+                localStorage.removeItem("gameData");
+                window.location.href = "mindRush.html";
+            });
+        });
+    </script>
+
+</body>
+
+</html>

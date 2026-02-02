@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Unique ID</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <section class="bg-color-main mainSection">
+        <div class="container">
+            <div class="row justify-content-around align-items-center">
+                <div class="col-lg-4 col-md-5 col-sm-6 col-12">
+                    <img src="images/EnterUniqID.gif" alt="" class="img-fluid" />
+                </div>
+                <div class="col-lg-4 col-md-5 col-sm-6 col-12">
+                    <div class="text-center">
+                        <h3 class="text-white mb-1 fw-medium">Unique ID</h3>
+                    </div>
+                    <form class="mb-3" id="UniqueForm">
+                        <div class="mb-4 mt-3">
+                            <label for="uniqueID" class="form-label text-white  fw-medium">Unique ID</label>
+                            <input type="text" class="form-control primaryInput" id="uniqueID"
+                                placeholder="Enter your Unique ID" name="uniqueID">
+                            <small class="error text-danger"></small>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btnSecondary fw-bold text-uppercase px-5 py-2 mb-3"
+                                id="uniqueBtn" disabled>
+                                Submit
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="text-center askAcc d-flex flex-row">
+                        <p class="fw-medium">Don't have an ID ?</p>
+                        <a href="payment.html" class="text-white ms-2 text-decoration-underline">Click here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

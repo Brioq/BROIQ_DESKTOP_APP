@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Mind Rush</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row min-vh-100">
+            <!-- Sidebar -->
+            <nav class="col-12 col-md-3 col-lg-2 sidebar text-white px-4 py-3">
+                <a href="index.html" class="mb-3 d-block">
+                    <img src="images/BRIOQ_text_logo.png" alt="" class="img-fluid logo" />
+                </a>
+                <ul class="nav flex-column">
+                    <li class="nav-item ">
+                        <a class="nav-link text-white" href="countX.html">
+                            <img src="images/countX.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Count X</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="crossMaths.html">
+                            <img src="images/crossMaths.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Cross Maths</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link text-white" href="mindRush.html">
+                            <img src="images/mindRush.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Mind Rush</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link text-white" href="blockBrust.html" data-offline-allowed>
+                            <img src="images/blockBurst.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Focus Fuel</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="BROIQdaily.html">
+                            <img src="images/brioqDaily.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Broiq Daily</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="brivo.html">
+                            <img src="images/brivo.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Brivo</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="classRoom.html" id="classRoomLink">
+                            <img src="images/classRoom.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Class Room</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="result.html">
+                            <img src="images/result.png" alt="" class="img-fluid" />
+                            <span class="ms-2">Q Score</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="profile.html">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="ms-2">Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col px-3 py-3">
+                <div class="profileBar d-flex align-items-center justify-content-between position-relative">
+                    <h3 class="m-0 flex-grow-1 text-center headingText">Mind Rush</h3>
+                </div>
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-sm-8">
+                            <form class="customForm mt-5" id="startMindRush">
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 4. Label + Dropdown -->
+                                    <div class="col-sm-8">
+                                        <label for="dropdown3"
+                                            class="form-label d-block text-center text-color-main fw-semibold">
+                                            Build Your Mind Rush
+                                        </label>
+                                        <select class="form-select bgSecondry text-white customDrop" id="BMR">
+                                            <option selected>Alpha Numeric</option>
+                                            <option value="5">5 Alpha Numeric</option>
+                                            <option value="10">10 Alpha Numeric</option>
+                                            <option value="15">15 Alpha Numeric</option>
+                                            <option value="20">20 Alpha Numeric</option>
+                                            <option value="25">25 Alpha Numeric</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center justify-content-center mb-3">
+                                    <!-- 4. Label + Dropdown -->
+                                    <div class="col-sm-8">
+                                        <label for="dropdown3"
+                                            class="form-label d-block text-center text-color-main fw-semibold">
+                                            Time Per Question
+                                        </label>
+                                        <select class="form-select bgSecondry text-white customDrop" id="BMRTPQ">
+                                            <option selected>Select Seconds</option>
+                                            <option value="10">10 Seconds</option>
+                                            <option value="20">20 Seconds</option>
+                                            <option value="30">30 Seconds</option>
+                                            <option value="40">40 Seconds</option>
+                                            <option value="50">50 Seconds</option>
+                                            <option value="60">1 Minute</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="row justify-content-center mt-4">
+                                    <div class="col-sm-5 text-center">
+                                        <button class="startGameButton w-100" type="submit">
+                                            Time to Win!
+                                            <span class="spinner-border spinner-border-sm ms-2 d-none"
+                                                role="status"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+</body>
+
+</html>

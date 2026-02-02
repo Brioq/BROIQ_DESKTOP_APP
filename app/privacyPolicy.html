@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Privacy Policy</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header class="comingSoonHeader">
+        <div class="d-flex justify-content-center align-items-center">
+            <a href="javascript:window.history.back()">Back</a>
+            <h3 class="m-0">Terms & Privacy</h3>
+        </div>
+    </header>
+    <section class="mt-3">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-sm-9">
+                    <p>At Brioq, we are committed to safeguarding your privacy and ensuring the security of your
+                        information. This Privacy
+                        Policy explains how we collect, use and protect the personal information you provide while using
+                        our mobile application.
+                        By using Brioq, you consent to the practices described in this statement.
+                    </p>
+                    <p>When you register or use Brioq, we collect information you provide such as your name, contact
+                        details, age and any other
+                        identifiers necessary to create and maintain your account. We also collect data about how you
+                        use the app, including
+                        test results, performance metrics and learning progress. In addition, we may collect certain
+                        technical information
+                        automatically from your device.</p>
+                    <p>We collect and process this information in order to improve the quality of our services, to map
+                        and analyse student
+                        performance, to personalize learning experiences, to troubleshoot issues and to comply with
+                        legal requirements. This
+                        information helps us improve our teaching tools, algorithms and app features and allows us to
+                        provide meaningful
+                        performance reports to users, parents, guardians or authorized educational institutions. We may
+                        also use your
+                        information to communicate important updates, notifications or offers related to Brioq, and
+                        where legally required we
+                        will seek your consent before doing so.</p>
+                    <p>We do not sell or rent your personal information to third parties. However, we may share it with
+                        trusted service
+                        providers who assist us in operating our app, conducting analytics and providing technical
+                        support, and only to the
+                        extent necessary to perform these services. We may also disclose your information where required
+                        by law, regulation or
+                        legal process, or in order to protect our legal rights and interests. Any sharing of information
+                        is done under strict
+                        confidentiality and security measures.</p>
+                    <p>We implement appropriate security safeguards to protect your data against unauthorized access,
+                        alteration, disclosure or
+                        destruction. While we strive to use commercially acceptable means to protect your personal
+                        information, no electronic
+                        storage or transmission over the Internet is completely secure and we cannot guarantee absolute
+                        security.</p>
+                    <p>We retain your personal information for as long as it is necessary to fulfil the purposes
+                        outlined in this Privacy
+                        Policy or as required by law. Once it is no longer needed, we securely delete or anonymize it.
+                        Brioq is designed for
+                        educational purposes and may be used by children under supervision. We collect only the minimum
+                        information necessary
+                        for educational performance tracking. Parents or guardians may request access to, correction of,
+                        or deletion of their
+                        child’s data at any time.</p>
+                    <p>You may have the right to access, correct or delete your personal information, withdraw consent
+                        to processing or request
+                        a copy of the data we hold about you. If you have any questions about your information or this
+                        Privacy Policy, or if you
+                        wish to exercise your rights, please contact us at <a href="#" id="emailLink"
+                            class="fw-bold text-decoration-underline">brioqindia@gmail.com</a>.
+                    </p>
+                    <p>We may update this Privacy Policy from time to time to reflect changes to our practices,
+                        technologies or legal
+                        obligations. We encourage you to review this page periodically so that you remain informed about
+                        how we are protecting
+                        your information. Continued use of the Brioq app after any changes have been posted constitutes
+                        your acceptance of the
+                        updated Privacy Policy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/tokenCheck.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const emailLink = document.getElementById("emailLink");
+            if (emailLink && window.electronAPI) {
+                emailLink.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    window.electronAPI.openMail("brioqindia@gmail.com");
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

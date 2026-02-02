@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <section class="bgImage mainSection align-items-start">
+        <div class="container-fluid">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-4 col-md-5 col-sm-6 col-12 bg-white rounded-5 p-4 position-relative">
+                    <div class="position-absolute">
+                        <span class="PreviousButton" id="PreviousButton" type="button">
+                            <i class="fa-regular fa-circle-left"></i>
+                        </span>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-black fw-bold">You’ve got mail</h3>
+                        <p class="text-black fw-normal">We have sent an OTP to your email ID.</p>
+                    </div>
+                    <form class="mb-3" id="otpForm">
+                        <div class="d-flex justify-content-center gap-3 mt-4 mb-3">
+                            <input type="text" name="otp1" class="form-control text-center otp-input" maxlength="1" />
+                            <input type="text" name="otp2" class="form-control text-center otp-input" maxlength="1" />
+                            <input type="text" name="otp3" class="form-control text-center otp-input" maxlength="1" />
+                            <input type="text" name="otp4" class="form-control text-center otp-input" maxlength="1" />
+                        </div>
+                        <div id="otpMessage" class="text-center my-2"></div>
+                        <div class="text-center">
+                            <button type="submit" class="btn loginBtn fw-bold" id="otpBtn" disabled>
+                                Submit
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="text-center askAcc">
+                        <div class="d-flex justify-content-center">
+                            <p><span id="resendText">Didn't receive ?</span> <span class="m-0 mb-3 text-center fw-bold"
+                                    id="timer"></span></p>
+                            <button class="resendOtpBtn" id="resendOtp">Resend</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const previousBtn = document.getElementById("PreviousButton");
+            const rEmail = sessionStorage.getItem("registerEmail");
+            if (previousBtn) {
+                if (rEmail) {
+                    previousBtn.addEventListener("click", () => {
+                        window.electronAPI.navigate("register"); // custom function
+                        sessionStorage.removeItem("tempPassword");
+                    });
+                } else {
+                    previousBtn.addEventListener("click", () => {
+                        window.electronAPI.navigate("forgotPassword"); // custom function
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

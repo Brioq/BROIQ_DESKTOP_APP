@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Register</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+
+<body>
+    <section class="bgImage mainSection">
+        <div class="container-fluid">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-8 col-md-8 col-sm-6 col-12 bg-white rounded-5 p-4">
+                    <h3 class="text-black text-center fw-bold">Create Account</h3>
+                    <form class="mb-2 registerForm" id="registerForm">
+                        <div class="row">
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="level" class="form-label">Level</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text"><i class="fa-solid fa-signal"></i></span>
+                                        <input type="text" class="form-control " placeholder="Enter level 1 to 10"
+                                            id="level" />
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" class="form-control " placeholder="Enter First Name"
+                                            id="firstName">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" class="form-control " placeholder="Enter Last Name"
+                                            id="lastName">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="emailAddress" class="form-label">Email Address</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </span>
+                                        <input type="text" class="form-control " placeholder="Enter Email Address"
+                                            id="emailAddress">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2 position-relative">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-lock"></i>
+                                        </span>
+                                        <input type="password" class="form-control " placeholder="Enter Password"
+                                            id="password" maxlength="16">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                    <i class="fa-solid fa-eye-slash rTogglePassword" id="togglePassword"></i>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="mobile" class="form-label">Mobile</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </span>
+                                        <input type="text" class="form-control " placeholder="Enter Mobile" id="mobile">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="age" class="form-label">Age</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" class="form-control " placeholder="Enter age between 4 to 18"
+                                            id="age">
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="gender" class="form-label">Gender</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <select class="form-select" id="gender" name="gender">
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-12">
+                                <div class="mb-2">
+                                    <label for="location" class="form-label">Location</label>
+                                    <div class="input-group primaryInput">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <select class="form-select " id="location" name="location">
+                                        </select>
+                                    </div>
+                                    <small class="error text-danger d-block w-100 mt-2"></small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-check mb-2 d-flex  justify-content-between align-items-center flex-column">
+                            <div class="">
+                                <label class="form-check-label text-black w-100 d-block">
+                                    <input class="form-check-input border-black" type="checkbox" name="agree"
+                                        id="agree"> I agree to
+                                    the
+                                    <a href="privacyPolicy.html" class="fw-bold text-decoration-underline">Terms &
+                                        Privacy</a>
+                                </label>
+                                <small class="error text-danger d-block w-100 mt-2"></small>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn loginBtn fw-bold" id="registerBtn" disabled>
+                                Sign Up
+                                <span class="spinner-border spinner-border-sm ms-2 d-none" role="status"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="text-center askAcc">
+                        <p>Already have an account ?</p>
+                        <a href="login.html" id="loginLink">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById("loginLink")?.addEventListener("click", () => {
+            sessionStorage.clear();
+            localStorage.clear();
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+            const select = document.getElementById("location");
+            const savedLocation = localStorage.getItem("selectedLocation");
+            fetch('https://api.brioq.com/user/getLocations', {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            })
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error("Failed to fetch locations")
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    select.innerHTML = `<option value=''>Select Location</option>`;
+                    if (data.data && Array.isArray(data.data) && data.data.length > 0) {
+                        const optionHTML = data.data
+                            .filter(loc => loc.isAssigned === true)
+                            .map(loc => `<option value="${loc.name}">${loc.name}</option>`)
+                            .join("");
+                        select.innerHTML += optionHTML;
+                        if (savedLocation) {
+                            select.value = savedLocation;
+                        }
+                    }
+                })
+                .catch(err => console.error("Error loading locations:", err));
+
+            select.addEventListener("change", () => {
+                localStorage.setItem("selectedLocation", select.value)
+            })
+        });
+    </script>
+</body>
+
+</html>
